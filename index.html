@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="so" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALI ABDOULWAHAB IT Academy | HTML/CSS, JS, Python, Networking &amp; Cybersecurity</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Load Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        academy: {
+                            bg: '#030508',
+                            surface: '#070a0f',
+                            card: '#0c1118',
+                            border: '#192231',
+                            accent: '#22d3ee',
+                            emerald: '#34d399',
+                            purple: '#818cf8',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --bd-obsidian: #030508;
+            --bd-surface: #070a0f;
+            --bd-elevated: #0c1118;
+            --bd-hairline: rgba(148, 163, 184, 0.12);
+            --bd-hairline-bright: rgba(34, 211, 238, 0.28);
+            --bd-cyan: #22d3ee;
+            --bd-emerald: #34d399;
+            --bd-indigo: #818cf8;
+        }
+
+        /* Soft full-page background layer for uploaded founder photo with deep dark vignette */
+        #custom-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            opacity: 0.16;
+            filter: saturate(0.85) contrast(1.15) brightness(0.62);
+            transition: opacity 0.35s ease, background-image 0.35s ease, filter 0.35s ease;
+            pointer-events: none;
+        }
+
+        /* Dark radial vignette overlay over custom photo so foreground text stays ultra-crisp */
+        #custom-bg-layer::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 25%, rgba(3, 5, 8, 0.38), rgba(3, 5, 8, 0.88) 72%),
+                linear-gradient(to bottom, rgba(3, 5, 8, 0.65), rgba(3, 5, 8, 0.92));
+            pointer-events: none;
+        }
+
+        /* Pitch-black obsidian canvas with fine grid and subtle cyan/emerald/indigo glows */
+        body.academy-canvas {
+            background-color: var(--bd-obsidian);
+            background-image:
+                radial-gradient(circle at 14% 12%, rgba(34, 211, 238, 0.11), transparent 42%),
+                radial-gradient(circle at 86% 16%, rgba(52, 211, 153, 0.09), transparent 44%),
+                radial-gradient(circle at 50% 90%, rgba(129, 140, 248, 0.09), transparent 52%),
+                linear-gradient(to right, rgba(148, 163, 184, 0.032) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.032) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            letter-spacing: -0.005em;
+        }
+
+        /* Smooth obsidian glassmorphism panel */
+        .glass-panel {
+            background: linear-gradient(165deg, rgba(12, 17, 24, 0.86) 0%, rgba(7, 10, 15, 0.92) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--bd-hairline);
+            box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(34, 211, 238, 0.24);
+            box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(34, 211, 238, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+        }
+
+        /* Subtle emblem glow */
+        .emblem-glow {
+            box-shadow: 0 0 26px rgba(34, 211, 238, 0.22), 0 0 12px rgba(52, 211, 153, 0.12), inset 0 0 12px rgba(34, 211, 238, 0.14);
+        }
+
+        /* Crisp code/CLI block styling */
+        pre code {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-ligatures: contextual;
+        }
+
+        /* Refined pitch-black custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #161f2e;
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #233147;
+        }
+    </style>
+</head>
+<body class="academy-canvas text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-100 min-h-screen flex flex-col">
+                </nav>
+
+                <!-- Right Controls: 3-Language Switcher + Student Badge + CTA -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <!-- Language Selector (SO / EN / FR) -->
+                    <div class="flex items-center bg-slate-950/90 border border-slate-700/80 rounded-xl p-1 text-xs font-bold" role="group" aria-label="Language Switcher">
+                        <button type="button" id="lang-btn-so" onclick="switchLanguage('so')" class="px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 transition-all">SO</button>
+                        <button type="button" id="lang-btn-en" onclick="switchLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition-all">EN</button>
+                        <button type="button" id="lang-btn-fr" onclick="switchLanguage('fr')" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition-all">FR</button>
+                    </div>
+
+                    <!-- Registered Student Pill -->
+                    <button type="button" id="nav-student-badge" onclick="scrollToSection('registration')" class="hidden items-center space-x-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-mono font-bold hover:bg-emerald-500/25 transition-all">
+                        <i class="fa-solid fa-id-badge text-emerald-400"></i>
+                        <span id="nav-student-id-label">AA-FREE-0000</span>
+                    </button>
+
+                    <!-- Primary Free Enrollment CTA -->
+                    <button type="button" onclick="openRegistrationModal()" data-i18n="cta_enroll" class="hidden sm:inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-sky-500/20 transition-all">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Is-Diiwaangeli (Bilaash)</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-sky-400">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800/80 space-y-2 text-sm font-medium">
+                <a href="#home" onclick="closeMobileMenu()" data-i18n="nav_home" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800/70">Hoyga</a>
+                <a href="#courses" onclick="closeMobileMenu()" data-i18n="nav_courses" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800/70">500 Koorso</a>
+                <a href="#guides" onclick="closeMobileMenu()" data-i18n="nav_guides" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800/70">Hagaha Étape</a>
+                <a href="#registration" onclick="closeMobileMenu()" data-i18n="nav_register" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800/70">Diiwaangelin Bilaash</a>
+                <button type="button" onclick="closeMobileMenu(); openRegistrationModal();" data-i18n="cta_enroll" class="w-full mt-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 text-slate-950 font-bold text-center">
+                    Is-Diiwaangeli (Bilaash)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1">
+
+        <!-- HERO SECTION -->
+        <section id="home" class="relative pt-10 pb-14 sm:pt-14 sm:pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                    <!-- Left Column: Academy Pitch & Quick Stats -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span data-i18n="hero_pill">ALI ABDOULWAHAB IT Academy • 500 Free Courses • SO | EN | FR</span>
+                        </div>
+
+                        <h1 data-i18n="hero_title" class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.12]">
+                            Baro <span class="text-sky-400">HTML/CSS, JS &amp; Python</span>, <span class="text-emerald-400">Networking</span> &amp; <span class="text-purple-400">Cybersecurity</span>
+                        </h1>
+
+                        <p data-i18n="hero_desc" class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            500 koorso oo bilaash ah (<strong>étape par étape</strong>), casharro si cad loo fahmi karo, tusaalooyin koodh/CLI oo dhab ah, iyo imtixaanno yar-yar (mini-quiz) oo ku baxaya <strong>Soomaali, English, iyo Français</strong>.
+                        </p>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1">
+                            <button type="button" onclick="openRegistrationModal()" data-i18n="hero_btn_enroll" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                <span>Diiwaangelin Bilaash ah</span>
+                            </button>
+                            <a href="#courses" data-i18n="hero_btn_courses" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-book-open text-sky-400"></i>
+                                <span>Fur 500-ka Koorso</span>
+                            </a>
+                        </div>
+
+                        <!-- Key Metrics Strip -->
+                        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 max-w-xl mx-auto lg:mx-0">
+                            <div class="glass-panel rounded-2xl p-3.5 sm:p-4 text-center lg:text-left">
+                                <div class="text-xl sm:text-2xl font-black text-sky-400">500</div>
+                                <div data-i18n="stat_courses" class="text-xs text-slate-400 mt-0.5">Koorso Bilaash</div>
+                            </div>
+                            <div class="glass-panel rounded-2xl p-3.5 sm:p-4 text-center lg:text-left">
+                                <div class="text-xl sm:text-2xl font-black text-emerald-400">3</div>
+                                <div data-i18n="stat_langs" class="text-xs text-slate-400 mt-0.5">Luqadood (SO/EN/FR)</div>
+                            </div>
+                            <div class="glass-panel rounded-2xl p-3.5 sm:p-4 text-center lg:text-left">
+                                <div class="text-xl sm:text-2xl font-black text-purple-400">1,000+</div>
+                                <div data-i18n="stat_quizzes" class="text-xs text-slate-400 mt-0.5">Su'aalo Mini-Quiz</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Founder Profile & Photo Upload Card + Interactive Terminal -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <!-- Founder Profile Card -->
+                        <div class="glass-panel rounded-3xl p-6 border border-sky-400/35 shadow-2xl space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-500 via-emerald-500 to-purple-600 p-0.5 shrink-0 shadow-lg">
+                                    <div class="w-full h-full rounded-[14px] bg-slate-950 overflow-hidden relative flex items-center justify-center">
+                                        <!-- Default SVG portrait fallback -->
+                                        <svg id="founder-default-svg" class="w-full h-full" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <rect width="80" height="80" fill="#0B1324"/>
+                                            <circle cx="40" cy="30" r="13" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+                                            <rect x="28" y="25" width="24" height="8" rx="3" fill="#060A14" stroke="#34D399" stroke-width="1.5"/>
+                                            <path d="M18 72C18 57.6 27.8 48 40 48C52.2 48 62 57.6 62 72" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+                                            <text x="40" y="66" text-anchor="middle" fill="#34D399" font-size="11" font-weight="800" font-family="Inter, sans-serif">AA</text>
+                                        </svg>
+                                        <!-- Uploaded / generated user photo -->
+                                        <img id="founder-profile-img" alt="ALI ABDOULWAHAB" class="hidden w-full h-full object-cover object-top">
+                                    </div>
+                                    <span class="absolute -bottom-1.5 -right-1.5 px-1.5 py-0.5 rounded-md bg-emerald-400 text-slate-950 text-[9px] font-black uppercase tracking-wider border border-slate-950">
+                                        FREE
+                                    </span>
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+                                    <span data-i18n="founder_role" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                                        Aasaasaha Akadeemiyada
+                                    </span>
+                                    <h2 class="text-lg sm:text-xl font-extrabold text-white mt-1 truncate">ALI ABDOULWAHAB</h2>
+                                    <p data-i18n="founder_focus" class="text-xs sm:text-sm text-slate-400">
+                                        HTML/CSS • JS • Python • Networking • Security
+                                    </p>
+                                </div>
+                            </div>
+
+                            <p data-i18n="founder_quote" class="text-xs sm:text-sm text-slate-300 pt-3 border-t border-slate-800/80 leading-relaxed">
+                                "500 koorso oo bilaash ah (étape par étape), imtixaanno yar-yar, iyo barasho furan oo ku baxda Soomaali, English, iyo Français."
+                            </p>
+
+                            <!-- Photo Uploader for Profile + Full-Page Background -->
+                            <div id="photo-dropzone" class="rounded-2xl bg-slate-950/85 border border-dashed border-sky-500/40 p-3.5 space-y-2.5 transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="photo-upload-input" data-i18n="photo_upload_label" class="text-xs font-bold text-sky-300 flex items-center space-x-1.5 cursor-pointer">
+                                        <i class="fa-solid fa-camera-retro"></i>
+                                        <span>Soo Geli Sawirkaaga (Profile &amp; Background)</span>
+                                    </label>
+                                    <button type="button" onclick="clearUploadedPhoto()" data-i18n="photo_reset_btn" class="text-[11px] text-rose-400 hover:underline font-semibold">
+                                        Dib u Dhig
+                                    </button>
+                                </div>
+                                <input id="photo-upload-input" type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500 file:text-slate-950 hover:file:bg-sky-400 cursor-pointer">
+                                <p data-i18n="photo_upload_hint" class="text-[11px] text-slate-400 leading-snug">
+                                    Sawirka aad soo xulato wuxuu isla markiiba galayaa Profile-ka iyo Background-ka bogga oo dhan (waa la kaydinayaa).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Terminal Preview -->
+                        <div class="rounded-2xl bg-[#050811] border border-slate-800 shadow-2xl overflow-hidden">
+                            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-slate-800">
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400">academy_500_free.sh</span>
+                                <span id="terminal-lang-badge" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">SO</span>
+                            </div>
+                            <div class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] space-y-2 leading-relaxed">
+                                <div class="text-emerald-400">$ ali-academy --courses=500 --cost=FREE --mode=etape-par-etape</div>
+                                <div class="text-slate-300">[001-170] Programming: HTML &amp; CSS, JavaScript, Python, SQL, Git</div>
+                                <div class="text-slate-300">[171-335] Networking: OSI/TCP-IP, Subnetting, Routing/Switching, DNS/DHCP/NAT</div>
+                                <div class="text-slate-300">[336-500] Cybersecurity: CIA Triad, Crypto/Auth, Firewalls, Linux Defense</div>
+                                <div id="terminal-dynamic-line" class="pt-1 text-sky-300 font-semibold">
+                                    &gt; Ku soo dhawoow ALI ABDOULWAHAB IT Academy — 500 Koorso oo Bilaash ah!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FEATURED CORE TRACKS (HTML/CSS, JS, PYTHON, NETWORKING, CYBERSECURITY) ==================== -->
+        <section id="core-tracks" class="py-14 border-t border-slate-800/70 bg-slate-950/35">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <span data-i18n="core_tag" class="text-xs font-bold uppercase tracking-widest text-emerald-400">Casharro Dhammaystiran oo La Fahmi Karo</span>
+                    <h2 data-i18n="core_title" class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Xirfadaha Aasaasiga ah ee La Barto</h2>
+                    <p data-i18n="core_subtitle" class="text-sm sm:text-base text-slate-400 mt-2 max-w-3xl">
+                        Guji mid kasta oo ka mid ah 5-tan koorso ee dhammaystiran si aad u akhrido sharaxaad cad, tallaabooyin (Étape 1–4), koodh/CLI dhab ah, iyo imtixaan yar (Mini-Quiz).
+                    </p>
+                </div>
+
+                <div id="core-featured-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP-BY-STEP (ÉTAPE PAR ÉTAPE) STUDY GUIDES ==================== -->
+        <section id="guides" class="py-14 border-t border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <span data-i18n="guides_tag" class="text-xs font-bold uppercase tracking-widest text-sky-400">Hagaha Tallaabo-Tallaabada (Étape par Étape)</span>
+                    <h2 data-i18n="guides_title" class="text-2xl sm:text-4xl font-extrabold text-white mt-1">IPv4 Subnetting, Python &amp; Cybersecurity</h2>
+                    <p data-i18n="guides_subtitle" class="text-sm sm:text-base text-slate-400 mt-2 max-w-3xl">
+                        Hage cad oo kuu sharxaya sida loogu xisaabiyo IPv4 Subnetting, sida loogu dhiso barnaamijyada Python, iyo sida loo ilaaliyo hababka Cybersecurity.
+                    </p>
+                </div>
+
+                <div id="study-guides-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 500 FREE COURSES CATALOG (#001 - #500) ==================== -->
+        <section id="courses" class="py-16 border-t border-slate-800/70 bg-slate-950/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Header + Search, Jump #1-500 & Random Course -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span data-i18n="courses_tag" class="text-xs font-bold uppercase tracking-widest text-sky-400">500 Koorso oo Bilaash ah • Étape par Étape</span>
+                        <h2 data-i18n="courses_title" class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Koorsooyinka Waxbarashada (001–500)</h2>
+                        <p data-i18n="courses_subtitle" class="text-sm sm:text-base text-slate-400 mt-2 max-w-2xl">
+                            Koorso kasta waxay leedahay tallaabooyin kala horreeya (Étape 1–4), koodh/CLI dhab ah, iyo imtixaan yar (mini-quiz) si aad isku tijaabiso.
+                        </p>
+                    </div>
+
+                    <!-- Search, Jump #1-500 & Random Button -->
+                    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
+                        <div class="relative flex-1 sm:w-60">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                            <input id="course-search-input" type="text" oninput="applyCourseFilters()" placeholder="Raadi lambarka (#001-500) ama mawduuca..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                        </div>
+
+                        <div class="flex items-center space-x-1.5">
+                            <input id="jump-course-input" type="number" min="1" max="500" placeholder="#1-500" aria-label="Jump to course number 1 to 500" class="w-24 px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400">
+                            <button type="button" onclick="jumpToCourseNumber()" data-i18n="btn_jump" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/30 text-xs font-bold transition-all">
+                                Tag
+                            </button>
+                        </div>
+
+                        <button type="button" onclick="openRandomCourse()" data-i18n="btn_random_course" class="px-4 py-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500 text-purple-200 hover:text-white border border-purple-400/40 text-xs font-bold transition-all flex items-center justify-center space-x-1.5">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span>Koorso Nasiib</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category & Level Filters + Progress Counter -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition-all" data-i18n="filter_all">
+                            Dhammaan (500)
+                        </button>
+                        <button type="button" onclick="setCategoryFilter('Programming')" data-cat="Programming" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-400 transition-all">
+                            Programming (001–170)
+                        </button>
+                        <button type="button" onclick="setCategoryFilter('Networking')" data-cat="Networking" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:border-emerald-400 transition-all">
+                            Networking (171–335)
+                        </button>
+                        <button type="button" onclick="setCategoryFilter('Cybersecurity')" data-cat="Cybersecurity" class="cat-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:border-purple-400 transition-all">
+                            Cybersecurity (336–500)
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <select id="level-filter-select" onchange="setLevelFilter(this.value)" aria-label="Filter by difficulty level" class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm font-semibold text-slate-200 focus:outline-none focus:border-sky-400">
+                            <option value="ALL" data-i18n="level_all">Dhammaan Heerarka</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+
+                        <div class="px-3.5 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-mono text-emerald-300">
+                            <span id="completed-count-label">0</span>/500 <span data-i18n="completed_word">La Dhammaystay</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Courses Grid -->
+                <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <!-- Pagination / Load More Bar -->
+                <div id="courses-pagination-bar" class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 glass-panel rounded-2xl p-4 border border-slate-800">
+                    <div id="showing-count-text" class="text-xs sm:text-sm text-slate-400 font-mono">
+                        Showing 0 of 500 free courses
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button type="button" id="load-more-btn" onclick="loadMoreCourses()" data-i18n="btn_load_more" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm transition-all">
+                            Soo Bandhig 12 Koorso Oo Kale
+                        </button>
+                        <button type="button" onclick="showAllMatchingCourses()" data-i18n="btn_show_all_filtered" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition-all">
+                            Dhammaan Natiijada
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FREE REGISTRATION & STUDENT PASS SECTION ==================== -->
+        <section id="registration" class="py-16 border-t border-slate-800/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Header -->
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span data-i18n="reg_tag" class="text-xs font-bold uppercase tracking-widest text-emerald-400">100% Bilaash — Lacag La'aan</span>
+                    <h2 data-i18n="reg_title" class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Sida Laysku Diiwaangeliyo (Bilaash)</h2>
+                    <p data-i18n="reg_subtitle" class="text-sm sm:text-base text-slate-400 mt-2">
+                        Raac saddexda tallaabo ee hoose si aad u hesho aqoonsigaaga ardaynimo ee bilaashka ah (`AA-FREE-XXXX`) oo aad u bilowdo 500-ka koorso.
+                    </p>
+                </div>
+
+                <!-- 3 Steps Row -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+                    <div class="glass-panel rounded-2xl p-5 border border-sky-500/25">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 font-black flex items-center justify-center mb-3">1</div>
+                        <h3 data-i18n="step1_title" class="text-base font-bold text-white">Dooro Luqadda &amp; Koorso</h3>
+                        <p data-i18n="step1_desc" class="text-xs sm:text-sm text-slate-400 mt-1.5">
+                            Xulo Soomaali, English, ama Français, kadibna dooro HTML/CSS, JavaScript, Python, Networking, ama Cybersecurity.
+                        </p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 border border-emerald-500/25">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 font-black flex items-center justify-center mb-3">2</div>
+                        <h3 data-i18n="step2_title" class="text-base font-bold text-white">Buuxi Xogta Ardayga</h3>
+                        <p data-i18n="step2_desc" class="text-xs sm:text-sm text-slate-400 mt-1.5">
+                            Geli magacaaga, email-kaaga, iyo lambarka xiriirka — diiwaangelintu waa 100% bilaash.
+                        </p>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 border border-purple-500/25">
+                        <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 font-black flex items-center justify-center mb-3">3</div>
+                        <h3 data-i18n="step3_title" class="text-base font-bold text-white">Hel Student ID &amp; Baro</h3>
+                        <p data-i18n="step3_desc" class="text-xs sm:text-sm text-slate-400 mt-1.5">
+                            Isla markiiba waxaad helaysaa `AA-FREE-XXXX` Student ID iyo kaarkaaga ardayga.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Registration Form + Live Student Pass Card -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- Registration Form -->
+                    <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800">
+                        <h3 data-i18n="form_title" class="text-xl font-extrabold text-white mb-5">Foomka Diiwaangelinta Bilaashka ah</h3>
+                        <form id="page-registration-form" onsubmit="handleRegistrationSubmit(event, 'page')" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="page-fullname" data-i18n="label_fullname" class="block text-xs font-semibold text-slate-300 mb-1.5">Magaca Buuxa *</label>
+                                    <input id="page-fullname" name="fullName" type="text" required placeholder="Ali Abdoulwahab" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                                </div>
+                                <div>
+                                    <label for="page-email" data-i18n="label_email" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address *</label>
+                                    <input id="page-email" name="email" type="email" required placeholder="student@academy.org" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="page-phone" data-i18n="label_phone" class="block text-xs font-semibold text-slate-300 mb-1.5">Telefoon / WhatsApp *</label>
+                                    <input id="page-phone" name="phone" type="tel" required placeholder="+253 77 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                                </div>
+                                <div>
+                                    <label for="page-lang" data-i18n="label_lang" class="block text-xs font-semibold text-slate-300 mb-1.5">Luqadda Casharka</label>
+                                    <select id="page-lang" name="preferredLang" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+                                        <option value="Soomaali (SO)">Soomaali (SO)</option>
+                                        <option value="English (EN)">English (EN)</option>
+                                        <option value="Français (FR)">Français (FR)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="page-track" data-i18n="label_track" class="block text-xs font-semibold text-slate-300 mb-1.5">Koorsada Ugu Horraysa</label>
+                                    <select id="page-track" name="selectedTrack" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+                                        <option value="HTML & CSS">HTML &amp; CSS</option>
+                                        <option value="JavaScript">JavaScript</option>
+                                        <option value="Python">Python</option>
+                                        <option value="Computer Networking">Computer Networking</option>
+                                        <option value="Cybersecurity">Cybersecurity</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" data-i18n="btn_submit_reg" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 transition-all">
+                                Diiwaangeli Bilaash &amp; Hel Student ID
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Student ID Pass Card -->
+                    <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 border border-emerald-500/30">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4 mb-5">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold">ALI ABDOULWAHAB IT Academy</span>
+                                <h3 data-i18n="card_title" class="text-lg font-extrabold text-white mt-0.5">Kaarka Ardayga (Free Student Pass)</h3>
+                            </div>
+                            <i class="fa-solid fa-shield-halved text-2xl text-sky-400"></i>
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="student-card-empty" class="text-center py-8 space-y-3">
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-400 text-xl">
+                                <i class="fa-solid fa-id-card"></i>
+                            </div>
+                            <p data-i18n="card_empty" class="text-sm text-slate-400">
+                                Wali maadan is-diiwaangelin. Buuxi foomka bilaashka ah si aad u hesho Student ID.
+                            </p>
+                        </div>
+
+                        <!-- Populated State -->
+                        <div id="student-card-active" class="hidden space-y-4">
+                            <div class="flex items-center justify-between bg-slate-950/90 border border-slate-800 rounded-2xl p-4">
+                                <div>
+                                    <span class="text-[11px] uppercase text-slate-400 block">Student ID</span>
+                                    <span id="card-student-id" class="text-base sm:text-lg font-mono font-black text-emerald-400">AA-FREE-0000</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                                    FREE ACTIVE
+                                </span>
+                            </div>
+
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-400">Name:</span>
+                                    <span id="card-student-name" class="font-semibold text-white text-right"></span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-400">Track:</span>
+                                    <span id="card-student-track" class="font-semibold text-sky-300 text-right"></span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-400">Language:</span>
+                                    <span id="card-student-lang" class="font-semibold text-slate-200 text-right"></span>
+                                </div>
+                                <div class="flex justify-between gap-2">
+                                    <span class="text-slate-400">Date:</span>
+                                    <span id="card-student-date" class="font-mono text-xs text-slate-300 text-right"></span>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="resetStudentRegistration()" data-i18n="btn_reset_reg" class="w-full mt-2 py-2.5 rounded-xl bg-slate-900 hover:bg-rose-500/15 border border-slate-700 hover:border-rose-500/40 text-xs font-bold text-slate-300 hover:text-rose-300 transition-all">
+                                Tirtir Diiwaanka
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-slate-800/90 bg-[#04070f] py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center space-x-2.5">
+                <span class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/40 text-sky-300 font-black flex items-center justify-center text-[11px]">AA</span>
+                <span class="font-bold text-slate-200">ALI ABDOULWAHAB IT Academy</span>
+            </div>
+            <div data-i18n="footer_copy">&copy; 2026 ALI ABDOULWAHAB IT Academy • 500 Free IT Courses. Dhammaan xuquuqdu way dhowran tahay.</div>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE LESSON & QUIZ MODAL ==================== -->
+    <div id="lesson-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/85 backdrop-blur-sm p-4 flex items-center justify-center">
+        <div class="relative w-full max-w-3xl rounded-3xl bg-[#0d1526] border border-slate-700 shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+            <button type="button" onclick="closeLessonModal()" aria-label="Close Lesson Modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="lesson-modal-content" class="space-y-6"></div>
+        </div>
+    </div>
+
+    <!-- ==================== QUICK REGISTRATION MODAL ==================== -->
+    <div id="registration-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-950/85 backdrop-blur-sm p-4 flex items-center justify-center">
+        <div class="relative w-full max-w-lg rounded-3xl bg-[#0d1526] border border-sky-400/40 shadow-2xl p-6 sm:p-8">
+            <button type="button" onclick="closeRegistrationModal()" aria-label="Close Registration Modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 data-i18n="form_title" class="text-xl font-extrabold text-white mb-1">Foomka Diiwaangelinta Bilaashka ah</h3>
+            <p data-i18n="modal_reg_sub" class="text-xs text-slate-400 mb-5">ALI ABDOULWAHAB IT Academy — Diiwaangelin 100% bilaash ah.</p>
+
+            <form id="modal-registration-form" onsubmit="handleRegistrationSubmit(event, 'modal')" class="space-y-4">
+                <div>
+                    <label for="modal-fullname" data-i18n="label_fullname" class="block text-xs font-semibold text-slate-300 mb-1">Magaca Buuxa *</label>
+                    <input id="modal-fullname" name="fullName" type="text" required placeholder="Ali Abdoulwahab" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+                </div>
+                <div>
+                    <label for="modal-email" data-i18n="label_email" class="block text-xs font-semibold text-slate-300 mb-1">Email Address *</label>
+                    <input id="modal-email" name="email" type="email" required placeholder="student@academy.org" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="modal-phone" data-i18n="label_phone" class="block text-xs font-semibold text-slate-300 mb-1">Telefoon / WhatsApp *</label>
+                        <input id="modal-phone" name="phone" type="tel" required placeholder="+253 77 00 00 00" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                    <div>
+                        <label for="modal-lang" data-i18n="label_lang" class="block text-xs font-semibold text-slate-300 mb-1">Luqadda Casharka</label>
+                        <select id="modal-lang" name="preferredLang" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+                            <option value="Soomaali (SO)">Soomaali (SO)</option>
+                            <option value="English (EN)">English (EN)</option>
+                            <option value="Français (FR)">Français (FR)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="modal-track" data-i18n="label_track" class="block text-xs font-semibold text-slate-300 mb-1">Koorsada Ugu Horraysa</label>
+                    <select id="modal-track" name="selectedTrack" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-sky-400">
+                        <option value="HTML & CSS">HTML &amp; CSS</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="Python">Python</option>
+                        <option value="Computer Networking">Computer Networking</option>
+                        <option value="Cybersecurity">Cybersecurity</option>
+                    </select>
+                </div>
+                <button type="submit" data-i18n="btn_submit_reg" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg transition-all">
+                    Diiwaangeli Bilaash &amp; Hel Student ID
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== NON-BLOCKING TOAST NOTIFICATION ==================== -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-slate-900 border border-emerald-400/50 text-white px-4 py-3.5 shadow-2xl">
+        <div class="flex items-start space-x-3">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-lg mt-0.5"></i>
+            <div>
+                <div id="toast-title" class="text-sm font-extrabold text-emerald-300">Success</div>
+                <div id="toast-message" class="text-xs text-slate-300 mt-0.5">Action completed.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        let currentLang = 'so';
+        let activeCategory = 'ALL';
+        let activeLevel = 'ALL';
+        let filteredCourses = [];
+        let visibleLimit = 12;
+
+        let learningProgress = {
+            completedIds: [],
+            quizScores: {}
+        };
+
+        // Complete 3-language UI strings
+        const uiLabels = {
+            so: {
+                nav_home: "Hoyga",
+                nav_courses: "500 Koorso",
+                nav_guides: "Hagaha Étape",
+                nav_register: "Diiwaangelin Bilaash",
+                cta_enroll: "Is-Diiwaangeli (Bilaash)",
+                hero_pill: "ALI ABDOULWAHAB IT Academy • 500 Free Courses • SO | EN | FR",
+                hero_title: 'Baro <span class="text-sky-400">HTML/CSS, JS &amp; Python</span>, <span class="text-emerald-400">Networking</span> &amp; <span class="text-purple-400">Cybersecurity</span>',
+                hero_desc: "500 koorso oo bilaash ah (<strong>étape par étape</strong>), casharro si cad loo fahmi karo, tusaalooyin koodh/CLI oo dhab ah, iyo imtixaanno yar-yar (mini-quiz) oo ku baxaya <strong>Soomaali, English, iyo Français</strong>.",
+                hero_btn_enroll: "Diiwaangelin Bilaash ah",
+                hero_btn_courses: "Fur 500-ka Koorso",
+                stat_courses: "Koorso Bilaash",
+                stat_langs: "Luqadood (SO/EN/FR)",
+                stat_quizzes: "Su'aalo Mini-Quiz",
+                founder_role: "Aasaasaha Akadeemiyada",
+                founder_focus: "HTML/CSS • JS • Python • Networking • Security",
+                founder_quote: '"500 koorso oo bilaash ah (étape par étape), imtixaanno yar-yar, iyo barasho furan oo ku baxda Soomaali, English, iyo Français."',
+                photo_upload_label: "Soo Geli Sawirkaaga (Profile & Background)",
+                photo_reset_btn: "Dib u Dhig",
+                photo_upload_hint: "Sawirka aad soo xulato wuxuu isla markiiba galayaa Profile-ka iyo Background-ka bogga oo dhan (waa la kaydinayaa).",
+                terminal_line: "> Ku soo dhawoow ALI ABDOULWAHAB IT Academy — 500 Koorso oo Bilaash ah!",
+                core_tag: "Casharro Dhammaystiran oo La Fahmi Karo",
+                core_title: "Xirfadaha Aasaasiga ah ee La Barto",
+                core_subtitle: "Guji mid kasta oo ka mid ah 5-tan koorso ee dhammaystiran si aad u akhrido sharaxaad cad, tallaabooyin (Étape 1–4), koodh/CLI dhab ah, iyo imtixaan yar (Mini-Quiz).",
+                guides_tag: "Hagaha Tallaabo-Tallaabada (Étape par Étape)",
+                guides_title: "IPv4 Subnetting, Python & Cybersecurity",
+                guides_subtitle: "Hage cad oo kuu sharxaya sida loogu xisaabiyo IPv4 Subnetting, sida loogu dhiso barnaamijyada Python, iyo sida loo ilaaliyo hababka Cybersecurity.",
+                courses_tag: "500 Koorso oo Bilaash ah • Étape par Étape",
+                courses_title: "Koorsooyinka Waxbarashada (001–500)",
+                courses_subtitle: "Koorso kasta waxay leedahay tallaabooyin kala horreeya (Étape 1–4), koodh/CLI dhab ah, iyo imtixaan yar (mini-quiz) si aad isku tijaabiso.",
+                filter_all: "Dhammaan (500)",
+                search_placeholder: "Raadi lambarka (#001-500) ama mawduuca...",
+                btn_jump: "Tag",
+                btn_random_course: "Koorso Nasiib",
+                level_all: "Dhammaan Heerarka",
+                completed_word: "La Dhammaystay",
+                btn_open_lesson: "Fur Casharka (Étape 1–4) & Quiz-ka",
+                btn_load_more: "Soo Bandhig 12 Koorso Oo Kale",
+                btn_show_all_filtered: "Dhammaan Natiijada",
+                reg_tag: "100% Bilaash — Lacag La'aan",
+                reg_title: "Sida Laysku Diiwaangeliyo (Bilaash)",
+                reg_subtitle: "Raac saddexda tallaabo ee hoose si aad u hesho aqoonsigaaga ardaynimo ee bilaashka ah (`AA-FREE-XXXX`) oo aad u bilowdo 500-ka koorso.",
+                step1_title: "Dooro Luqadda & Koorso",
+                step1_desc: "Xulo Soomaali, English, ama Français, kadibna dooro HTML/CSS, JavaScript, Python, Networking, ama Cybersecurity.",
+                step2_title: "Buuxi Xogta Ardayga",
+                step2_desc: "Geli magacaaga, email-kaaga, iyo lambarka xiriirka — diiwaangelintu waa 100% bilaash.",
+                step3_title: "Hel Student ID & Baro",
+                step3_desc: "Isla markiiba waxaad helaysaa `AA-FREE-XXXX` Student ID iyo kaarkaaga ardayga.",
+                form_title: "Foomka Diiwaangelinta Bilaashka ah",
+                modal_reg_sub: "ALI ABDOULWAHAB IT Academy — Diiwaangelin 100% bilaash ah.",
+                label_fullname: "Magaca Buuxa *",
+                label_email: "Email Address *",
+                label_phone: "Telefoon / WhatsApp *",
+                label_lang: "Luqadda Casharka",
+                label_track: "Koorsada Ugu Horraysa",
+                btn_submit_reg: "Diiwaangeli Bilaash & Hel Student ID",
+                card_title: "Kaarka Ardayga (Free Student Pass)",
+                card_empty: "Wali maadan is-diiwaangelin. Buuxi foomka bilaashka ah si aad u hesho Student ID.",
+                btn_reset_reg: "Tirtir Diiwaanka",
+                footer_copy: "&copy; 2026 ALI ABDOULWAHAB IT Academy • 500 Free IT Courses. Dhammaan xuquuqdu way dhowran tahay.",
+                lesson_steps_heading: "Barashada Tallaabo-Tallaabada (Étape par Étape)",
+                lesson_notes_heading: "Sharaxaadda Faa'iidada Leh",
+                lesson_code_heading: "Tusaale Koodh / Amarro (Code & CLI)",
+                lesson_quiz_heading: "Imtixaanka Yar ee Koorso-ga (Mini-Quiz)",
+                btn_mark_complete: "Calaamadee Inaad Dhammaystirtay Casharka",
+                toast_enrolled_title: "Diiwaangelinta Bilaashka ah Way Guulaysatay",
+                toast_enrolled_msg: "Aqoonsigaaga Student ID waa:",
+                toast_cleared_title: "Diiwaanka Waa La Tirtiray",
+                toast_cleared_msg: "Waxaad mar kale buuxin kartaa foomka diiwaangelinta bilaashka ah.",
+                toast_photo_saved: "Sawirka Profile-ka iyo Background-ka waa la cusboonaysiiyay!"
+            },
+            en: {
+                nav_home: "Home",
+                nav_courses: "500 Courses",
+                nav_guides: "Étape Guides",
+                nav_register: "Free Signup",
+                cta_enroll: "Enroll Free",
+                hero_pill: "ALI ABDOULWAHAB IT Academy • 500 Free Courses • SO | EN | FR",
+                hero_title: 'Master <span class="text-sky-400">HTML/CSS, JS &amp; Python</span>, <span class="text-emerald-400">Networking</span> &amp; <span class="text-purple-400">Cybersecurity</span>',
+                hero_desc: "500 free step-by-step courses (<strong>étape par étape</strong>), clear lessons, real code/CLI snippets, and mini-quizzes in <strong>Somali, English, and French</strong>.",
+                hero_btn_enroll: "Free Registration",
+                hero_btn_courses: "Browse 500 Courses",
+                stat_courses: "Free Courses",
+                stat_langs: "Languages (SO/EN/FR)",
+                stat_quizzes: "Mini-Quiz Questions",
+                founder_role: "Academy Founder",
+                founder_focus: "HTML/CSS • JS • Python • Networking • Security",
+                founder_quote: '"500 free step-by-step courses, instant mini-quizzes, and open IT education across Somali, English, and French."',
+                photo_upload_label: "Upload Your Photo (Profile & Background)",
+                photo_reset_btn: "Reset",
+                photo_upload_hint: "Your uploaded photo immediately applies to both the Profile avatar and the full-page Background (saved locally).",
+                terminal_line: "> Welcome to ALI ABDOULWAHAB IT Academy — 500 Free Step-by-Step Courses!",
+                core_tag: "Clear, Complete Core Modules",
+                core_title: "Core IT Skills You Will Master",
+                core_subtitle: "Click any of the 5 complete core courses below for clear explanations, 4 steps (Étape 1–4), practical code/CLI examples, and an instant mini-quiz.",
+                guides_tag: "Step-by-Step Guides (Étape par Étape)",
+                guides_title: "IPv4 Subnetting, Python & Cybersecurity",
+                guides_subtitle: "Practical step-by-step walkthroughs for calculating IPv4 subnets, writing clean Python programs, and defending systems in Cybersecurity.",
+                courses_tag: "500 Free Courses • Étape par Étape",
+                courses_title: "IT Training Catalog (001–500)",
+                courses_subtitle: "Each course provides a structured step-by-step breakdown (Étape 1–4), practical code/CLI examples, and a mini-quiz to test your mastery.",
+                filter_all: "All (500)",
+                search_placeholder: "Search by #001-500 or topic...",
+                btn_jump: "Go",
+                btn_random_course: "Random Course",
+                level_all: "All Levels",
+                completed_word: "Completed",
+                btn_open_lesson: "Open Steps (1–4) & Mini-Quiz",
+                btn_load_more: "Load 12 More Courses",
+                btn_show_all_filtered: "Show All Matching",
+                reg_tag: "100% Free — No Payment Required",
+                reg_title: "How to Register (Free)",
+                reg_subtitle: "Follow these three steps to generate your free Student ID (`AA-FREE-XXXX`) and start studying across all 500 courses.",
+                step1_title: "Pick Language & Track",
+                step1_desc: "Select Somali, English, or French, then choose HTML/CSS, JavaScript, Python, Networking, or Cybersecurity.",
+                step2_title: "Enter Student Details",
+                step2_desc: "Enter your name, email, and contact number — registration is 100% free.",
+                step3_title: "Get Student ID & Learn",
+                step3_desc: "Immediately receive your `AA-FREE-XXXX` Student ID and student pass card.",
+                form_title: "Free Student Registration Form",
+                modal_reg_sub: "ALI ABDOULWAHAB IT Academy — 100% free student signup.",
+                label_fullname: "Full Name *",
+                label_email: "Email Address *",
+                label_phone: "Phone / WhatsApp *",
+                label_lang: "Preferred Language",
+                label_track: "Primary Course Track",
+                btn_submit_reg: "Register Free & Get Student ID",
+                card_title: "Student Pass Card (Free)",
+                card_empty: "Not registered yet. Fill out the free form to generate your Student ID.",
+                btn_reset_reg: "Clear Record",
+                footer_copy: "&copy; 2026 ALI ABDOULWAHAB IT Academy • 500 Free IT Courses. All rights reserved.",
+                lesson_steps_heading: "Step-by-Step Breakdown (Étape par Étape)",
+                lesson_notes_heading: "Practical Lesson Notes",
+                lesson_code_heading: "Code & CLI Example",
+                lesson_quiz_heading: "Course Mini-Quiz",
+                btn_mark_complete: "Mark Course as Completed",
+                toast_enrolled_title: "Free Registration Complete",
+                toast_enrolled_msg: "Your Student ID is:",
+                toast_cleared_title: "Record Cleared",
+                toast_cleared_msg: "You can submit a free registration anytime.",
+                toast_photo_saved: "Profile and full-page background photo updated!"
+            },
+            fr: {
+                nav_home: "Accueil",
+                nav_courses: "500 Cours",
+                nav_guides: "Guides Étape",
+                nav_register: "Inscription Gratuite",
+                cta_enroll: "Inscription Gratuite",
+                hero_pill: "ALI ABDOULWAHAB IT Academy • 500 Cours Gratuits • SO | EN | FR",
+                hero_title: 'Maîtrisez <span class="text-sky-400">HTML/CSS, JS &amp; Python</span>, <span class="text-emerald-400">Réseaux</span> &amp; <span class="text-purple-400">Cybersécurité</span>',
+                hero_desc: "500 cours gratuits étape par étape (<strong>étape par étape</strong>), explications claires, exemples de code/CLI et mini-quiz en <strong>Somali, Anglais et Français</strong>.",
+                hero_btn_enroll: "Inscription 100% Gratuite",
+                hero_btn_courses: "Explorer les 500 Cours",
+                stat_courses: "Cours Gratuits",
+                stat_langs: "Langues (SO/EN/FR)",
+                stat_quizzes: "Questions Mini-Quiz",
+                founder_role: "Fondateur de l'Académie",
+                founder_focus: "HTML/CSS • JS • Python • Réseaux • Sécurité",
+                founder_quote: '"500 cours gratuits étape par étape, mini-quiz interactifs et formation IT accessible en Somali, Anglais et Français."',
+                photo_upload_label: "Importer Votre Photo (Profil & Arrière-plan)",
+                photo_reset_btn: "Réinitialiser",
+                photo_upload_hint: "Votre photo importée s'applique immédiatement au profil et à l'arrière-plan de toute la page (sauvegarde locale).",
+                terminal_line: "> Bienvenue à ALI ABDOULWAHAB IT Academy — 500 Cours Gratuits Étape par Étape !",
+                core_tag: "Modules Essentiels Clairs & Complets",
+                core_title: "Compétences Clés à Maîtriser",
+                core_subtitle: "Cliquez sur l'un des 5 cours complets ci-dessous pour découvrir les explications, les 4 étapes (Étape 1–4), un exemple code/CLI et un mini-quiz.",
+                guides_tag: "Guides Étape par Étape (Étape par Étape)",
+                guides_title: "Sous-réseaux IPv4, Python & Cybersécurité",
+                guides_subtitle: "Méthodes concrètes étape par étape pour calculer un sous-réseau IPv4, écrire des scripts Python et sécuriser les systèmes.",
+                courses_tag: "500 Cours Gratuits • Étape par Étape",
+                courses_title: "Catalogue des Cours IT (001–500)",
+                courses_subtitle: "Chaque cours comprend 4 étapes progressives (Étape 1–4), un exemple de code/CLI et un mini-quiz pour valider vos acquis.",
+                filter_all: "Tous (500)",
+                search_placeholder: "Rechercher #001-500 ou sujet...",
+                btn_jump: "Aller",
+                btn_random_course: "Cours Aléatoire",
+                level_all: "Tous Niveaux",
+                completed_word: "Terminés",
+                btn_open_lesson: "Ouvrir Étapes (1–4) & Mini-Quiz",
+                btn_load_more: "Afficher 12 Cours de Plus",
+                btn_show_all_filtered: "Tout Afficher",
+                reg_tag: "100% Gratuit — Sans Frais",
+                reg_title: "Comment S'inscrire (Gratuit)",
+                reg_subtitle: "Suivez ces trois étapes pour obtenir votre identifiant étudiant gratuit (`AA-FREE-XXXX`) et accéder aux 500 cours.",
+                step1_title: "Choisir Langue & Parcours",
+                step1_desc: "Choisissez Somali, Anglais ou Français, puis sélectionnez HTML/CSS, JavaScript, Python, Réseaux ou Cybersécurité.",
+                step2_title: "Remplir Vos Informations",
+                step2_desc: "Saisissez votre nom, e-mail et contact — l'inscription est 100 % gratuite.",
+                step3_title: "Obtenir Student ID & Étudier",
+                step3_desc: "Recevez immédiatement votre identifiant `AA-FREE-XXXX` et votre carte étudiant.",
+                form_title: "Formulaire d'Inscription Gratuite",
+                modal_reg_sub: "ALI ABDOULWAHAB IT Academy — Inscription 100 % gratuite.",
+                label_fullname: "Nom Complet *",
+                label_email: "Adresse E-mail *",
+                label_phone: "Téléphone / WhatsApp *",
+                label_lang: "Langue Préférée",
+                label_track: "Parcours Principal",
+                btn_submit_reg: "S'inscrire Gratuitement & Obtenir ID",
+                card_title: "Carte Étudiant (Accès Gratuit)",
+                card_empty: "Aucune inscription active. Remplissez le formulaire gratuit pour obtenir votre Student ID.",
+                btn_reset_reg: "Effacer",
+                footer_copy: "&copy; 2026 ALI ABDOULWAHAB IT Academy • 500 Free IT Courses. Tous droits réservés.",
+                lesson_steps_heading: "Déroulement Étape par Étape (Étape 1 à 4)",
+                lesson_notes_heading: "Explication Pratique",
+                lesson_code_heading: "Exemple de Code / Commandes CLI",
+                lesson_quiz_heading: "Mini-Quiz du Cours",
+                btn_mark_complete: "Marquer le Cours Comme Terminé",
+                toast_enrolled_title: "Inscription Gratuite Réussie",
+                toast_enrolled_msg: "Votre Student ID est :",
+                toast_cleared_title: "Inscription Effacée",
+                toast_cleared_msg: "Vous pouvez soumettre une nouvelle inscription gratuite.",
+                toast_photo_saved: "Photo de profil et d'arrière-plan mise à jour !"
+            }
+        };
+
+        // 5 Detailed Core Courses covering HTML & CSS, JavaScript, Python, Computer Networking, and Cybersecurity
+        const coreDetailedCourses = [
+            {
+                id: 1,
+                codeNum: "001",
+                category: "Programming",
+                badgeLabel: "HTML & CSS",
+                level: "Beginner",
+                badgeClass: "text-sky-300 bg-sky-500/15 border-sky-400/30",
+                icon: "fa-html5",
+                title: {
+                    so: "#001 • HTML5 & CSS3: Qaab-dhismeedka Bogga & Naqshadda",
+                    en: "#001 • HTML5 & CSS3: Structure, Flexbox & Grid",
+                    fr: "#001 • HTML5 & CSS3 : Structure, Flexbox & Grid"
+                },
+                summary: {
+                    so: "Baro sida loo dhiso bog web oo nadiif ah adigoo adeegsanaya Semantic HTML, Flexbox, iyo CSS Grid.",
+                    en: "Learn how to structure semantic HTML5 pages and design responsive layouts with Flexbox and CSS Grid.",
+                    fr: "Apprenez à structurer des pages HTML5 sémantiques et créer des mises en page responsives avec Flexbox et Grid."
+                },
+                steps: {
+                    so: [
+                        "Étape 1 (HTML Structure): Isticmaal <header>, <main>, <section>, iyo <footer> si boggu yeesho macne cad.",
+                        "Étape 2 (Box Model): Faham content, padding, border, iyo margin si qoraalladu u helaan neef ku filan.",
+                        "Étape 3 (Flexbox & Grid): Isticmaal Flexbox safafka (rows) iyo Grid kafaafka (columns) ee u jajabaa moobilka.",
+                        "Étape 4 (Mini-Quiz): Ka jawaab su'aalaha hoose si aad u hubiso fahamkaaga HTML & CSS."
+                    ],
+                    en: [
+                        "Étape 1 (Semantic HTML): Use <header>, <main>, <section>, and <footer> for clean document structure.",
+                        "Étape 2 (Box Model): Master content, padding, border, and margin spacing so text stays readable.",
+                        "Étape 3 (Flexbox & Grid): Align rows with Flexbox and build responsive multi-column grids with CSS Grid.",
+                        "Étape 4 (Mini-Quiz): Answer the quiz questions below to verify your HTML & CSS mastery."
+                    ],
+                    fr: [
+                        "Étape 1 (HTML Sémantique) : Utilisez <header>, <main>, <section> et <footer> pour une structure claire.",
+                        "Étape 2 (Modèle de Boîte) : Maîtrisez content, padding, border et margin pour une lisibilité optimale.",
+                        "Étape 3 (Flexbox & Grid) : Alignez avec Flexbox et créez des grilles responsives avec CSS Grid.",
+                        "Étape 4 (Mini-Quiz) : Répondez au mini-quiz pour valider vos bases en HTML & CSS."
+                    ]
+                },
+                explanation: {
+                    so: "HTML wuxuu bixiyaa qaabka iyo macnaha qoraalka (structure), halka CSS uu bixiyo midabka, cabbirka, iyo qaabka ay u kala fariistaan qaybaha boggu.",
+                    en: "HTML defines the semantic structure of a page, while CSS controls visual presentation, spacing, and responsive layout across screen sizes.",
+                    fr: "HTML définit la structure sémantique de la page, tandis que CSS gère la mise en forme, l'espacement et l'adaptation aux écrans."
+                },
+                codeSnippet: `<section class="card-grid">\n  <article class="card">HTML5 + CSS3 Card</article>\n</section>\n\n<style>\n.card-grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 16px;\n}\n</style>`,
+                quiz: [
+                    {
+                        q: {
+                            so: "Maxaa farqiga u dhexeeya padding iyo margin ee CSS Box Model?",
+                            en: "What is the difference between padding and margin in the CSS Box Model?",
+                            fr: "Quelle est la différence entre padding et margin dans le modèle de boîte CSS ?"
+                        },
+                        options: {
+                            so: [
+                                "Padding waa bannaan gudaha border-ka ah; margin waa bannaan ka baxsan border-ka",
+                                "Padding waa midabka qoraalka; margin waa nooca farta",
+                                "Ma jiro wax farqi ah oo u dhexeeya"
+                            ],
+                            en: [
+                                "Padding is space inside the border; margin is space outside the border",
+                                "Padding is font color; margin is font family",
+                                "There is no difference between them"
+                            ],
+                            fr: [
+                                "Padding est l'espace intérieur au bord ; margin est l'espace extérieur au bord",
+                                "Padding est la couleur du texte ; margin est la police",
+                                "Il n'y a aucune différence"
+                            ]
+                        },
+                        correct: 0
+                    }
+                ]
+            },
+            {
+                id: 2,
+                codeNum: "002",
+                category: "Programming",
+                badgeLabel: "JavaScript",
+                level: "Beginner",
+                badgeClass: "text-amber-300 bg-amber-500/15 border-amber-400/30",
+                icon: "fa-js",
+                title: {
+                    so: "#002 • JavaScript: Variables, Functions, DOM & Fetch API",
+                    en: "#002 • JavaScript: Variables, Functions, DOM & Fetch API",
+                    fr: "#002 • JavaScript : Variables, Fonctions, DOM & Fetch API"
+                },
+                summary: {
+                    so: "Baro sida bogga looga dhigo mid is-dhexgal leh (interactive) adigoo isticmaalaya const/let, functions, iyo DOM.",
+                    en: "Make web pages interactive using const/let, functions, event listeners, and DOM updates.",
+                    fr: "Rendez vos pages interactives avec const/let, les fonctions, les événements et la manipulation du DOM."
+                },
+                steps: {
+                    so: [
+                        "Étape 1 (Variables): Isticmaal const qiimaha aan isbeddelayn iyo let qiimaha isbeddelaya.",
+                        "Étape 2 (Functions): U qaybi hawshaada functions yar-yar oo hal shaqo oo cad qabta.",
+                        "Étape 3 (DOM & Events): Ku xir button ama input dhacdo (event) si uu boggu uga jawaabo.",
+                        "Étape 4 (Mini-Quiz): Tijaabi fahamkaaga JavaScript adigoo ka jawaabaya su'aasha."
+                    ],
+                    en: [
+                        "Étape 1 (Variables): Prefer const for constants and let for values that change over time.",
+                        "Étape 2 (Functions): Write small, clear functions with a single responsibility.",
+                        "Étape 3 (DOM & Events): Listen to clicks or inputs and update DOM elements cleanly.",
+                        "Étape 4 (Mini-Quiz): Answer the question below to check your JavaScript logic."
+                    ],
+                    fr: [
+                        "Étape 1 (Variables) : Utilisez const pour les constantes et let pour les variables modifiables.",
+                        "Étape 2 (Fonctions) : Écrivez des fonctions courtes et réutilisables.",
+                        "Étape 3 (DOM & Événements) : Réagissez aux clics ou saisies pour mettre à jour l'interface.",
+                        "Étape 4 (Mini-Quiz) : Validez votre logique JavaScript avec le mini-quiz."
+                    ]
+                },
+                explanation: {
+                    so: "JavaScript wuxuu ku shaqeeya browser-ka wuxuuna kuu oggolaanayaa inaad xisaabiso xogta, hubiso foomamka, oo aad beddesho qoraalka bogga wakhti kasta.",
+                    en: "JavaScript runs in the browser to validate forms, compute state, handle user events, and update the page dynamically.",
+                    fr: "JavaScript s'exécute dans le navigateur pour valider les formulaires, gérer l'état et mettre à jour la page dynamiquement."
+                },
+                codeSnippet: `function formatScore(points, total) {\n  if (total <= 0) return "0%";\n  const pct = Math.round((points / total) * 100);\n  return pct + "%";\n}\n\nconsole.log(formatScore(4, 5)); // "80%"`,
+                quiz: [
+                    {
+                        q: {
+                            so: "Goorma ayaa la door bidaa isticmaalka `const` halkii laga isticmaali lahaa `var`?",
+                            en: "Why is `const` preferred over `var` in modern JavaScript?",
+                            fr: "Pourquoi préférer `const` à `var` en JavaScript moderne ?"
+                        },
+                        options: {
+                            so: [
+                                "Waa block-scoped wuxuuna ka hortagaa dib-u-qoris aan la rabin",
+                                "Wuxuu ku shaqeeyaa kaliya CSS-ka dhexdiisa",
+                                "Wuxuu tirtiraa dhammaan functions-ka"
+                            ],
+                            en: [
+                                "It is block-scoped and prevents accidental reassignment",
+                                "It only runs inside CSS stylesheets",
+                                "It deletes all functions at runtime"
+                            ],
+                            fr: [
+                                "Il a une portée de bloc et évite les réassignations accidentelles",
+                                "Il ne fonctionne que dans le CSS",
+                                "Il supprime les fonctions"
+                            ]
+                        },
+                        correct: 0
+                    }
+                ]
+            },
+            {
+                id: 3,
+                codeNum: "003",
+                category: "Programming",
+                badgeLabel: "Python",
+                level: "Beginner",
+                badgeClass: "text-cyan-300 bg-cyan-500/15 border-cyan-400/30",
+                icon: "fa-python",
+                title: {
+                    so: "#003 • Python: Aasaaska Barnaamijyada, Lists & Functions",
+                    en: "#003 • Python: Fundamentals, Lists, Loops & Functions",
+                    fr: "#003 • Python : Fondamentaux, Listes, Boucles & Fonctions"
+                },
+                summary: {
+                    so: "Baro Python oo ah luqad sahlan oo loogu adeegsado automation, backend, data, iyo cybersecurity scripts.",
+                    en: "Learn Python for clear logic, data structures, automation scripts, and backend development.",
+                    fr: "Apprenez Python pour l'automatisation, le traitement de données et les scripts sécurité."
+                },
+                steps: {
+                    so: [
+                        "Étape 1 (Indentation): Python wuxuu adeegsadaa indentation (4 spaces) si uu u kala saaro koodhka.",
+                        "Étape 2 (Data Types): Baro str, int, float, bool, list, iyo dict.",
+                        "Étape 3 (Loops & Functions): Isticmaal for loops iyo def functions si aad u yareyso koodhka soo noqnoqda.",
+                        "Étape 4 (Mini-Quiz): Ka jawaab su'aasha Python ee hoose."
+                    ],
+                    en: [
+                        "Étape 1 (Indentation): Python uses indentation (4 spaces) to define code blocks cleanly.",
+                        "Étape 2 (Data Types): Work with strings, numbers, booleans, lists, and dictionaries.",
+                        "Étape 3 (Loops & Functions): Combine loops and `def` functions to automate repetitive tasks.",
+                        "Étape 4 (Mini-Quiz): Answer the Python check below."
+                    ],
+                    fr: [
+                        "Étape 1 (Indentation) : Python utilise l'indentation (4 espaces) pour structurer les blocs.",
+                        "Étape 2 (Types) : Manipulez chaînes, nombres, booléens, listes et dictionnaires.",
+                        "Étape 3 (Boucles & Fonctions) : Automatisez les tâches répétitives avec `for` et `def`.",
+                        "Étape 4 (Mini-Quiz) : Répondez à la question Python ci-dessous."
+                    ]
+                },
+                explanation: {
+                    so: "Python waxaa lagu jecel yahay akhriskiisa fudud iyo awoodda uu u leeyahay inuu degdeg u xalliyo hawlo badan oo IT ah.",
+                    en: "Python is valued for readable syntax and rapid scripting across automation, web APIs, networking, and security.",
+                    fr: "Python est apprécié pour sa syntaxe lisible et sa rapidité pour l'automatisation et les scripts."
+                },
+                codeSnippet: `def average_score(scores):\n    if not scores:\n        return 0.0\n    return sum(scores) / len(scores)\n\nprint(average_score([85, 90, 95])) # 90.0`,
+                quiz: [
+                    {
+                        q: {
+                            so: "Maxaa lagu aqoonsadaa block-ga koodhka ee Python?",
+                            en: "How are code blocks defined in Python?",
+                            fr: "Comment sont définis les blocs de code en Python ?"
+                        },
+                        options: {
+                            so: [
+                                "Indentation (meel bannaan / tab) ka dib calaamadda `:`",
+                                "Calaamadda semicolon `;` oo keliya",
+                                "Magaca faylka oo la beddelo"
+                            ],
+                            en: [
+                                "Indentation after a colon `:`",
+                                "Semicolons `;` only",
+                                "Renaming the source file"
+                            ],
+                            fr: [
+                                "L'indentation après deux-points `:`",
+                                "Uniquement des points-virgules `;`",
+                                "Le renommage du fichier"
+                            ]
+                        },
+                        correct: 0
+                    }
+                ]
+            },
+            {
+                id: 171,
+                codeNum: "171",
+                category: "Networking",
+                badgeLabel: "Computer Networking",
+                level: "Beginner",
+                badgeClass: "text-emerald-300 bg-emerald-500/15 border-emerald-400/30",
+                icon: "fa-network-wired",
+                title: {
+                    so: "#171 • Computer Networking: OSI, Subnetting, Routing & DNS/DHCP/NAT",
+                    en: "#171 • Computer Networking: OSI, Subnetting, Routing & DNS/DHCP/NAT",
+                    fr: "#171 • Réseaux : Modèle OSI, Sous-réseaux, Routage & DNS/DHCP/NAT"
+                },
+                summary: {
+                    so: "Faham sida xogtu ugu safarto shabakadaha: OSI/TCP-IP, IPv4 Subnetting, Routing/Switching, iyo DNS/DHCP/NAT.",
+                    en: "Understand how packets move across networks: OSI/TCP-IP, IPv4 subnetting, routing/switching, and DNS/DHCP/NAT.",
+                    fr: "Comprenez le transport des paquets : modèle OSI, sous-réseaux IPv4, routage/commutation et DNS/DHCP/NAT."
+                },
+                steps: {
+                    so: [
+                        "Étape 1 (OSI & TCP/IP): Xogtu waxay ka bilaabataa Application layer una degtaa Physical layer (MAC & IP).",
+                        "Étape 2 (Subnetting & Routing): Subnet mask wuxuu kala saaraa Network ID iyo Host ID; Router wuxuu u kala gudbiyaa shabakadaha.",
+                        "Étape 3 (DHCP, DNS & NAT): DHCP wuxuu bixiyaa IP, DNS wuxuu u beddelaa magaca IP, NAT wuxuu isku xiraa LAN iyo Internet.",
+                        "Étape 4 (Mini-Quiz): Tijaabi aqoontaada Networking-ga."
+                    ],
+                    en: [
+                        "Étape 1 (OSI & TCP/IP): Data encapsulates from upper application layers down to frames and bits.",
+                        "Étape 2 (Subnetting & Routing): Masks separate network and host bits; routers forward between subnets.",
+                        "Étape 3 (DHCP, DNS & NAT): DHCP assigns IP leases, DNS resolves names, and NAT translates private/public IPs.",
+                        "Étape 4 (Mini-Quiz): Check your networking fundamentals below."
+                    ],
+                    fr: [
+                        "Étape 1 (OSI & TCP/IP) : Les données sont encapsulées jusqu'aux trames et bits physiques.",
+                        "Étape 2 (Sous-réseaux & Routage) : Le masque sépare réseau et hôtes ; le routeur interconnecte les réseaux.",
+                        "Étape 3 (DHCP, DNS & NAT) : DHCP attribue les IP, DNS résout les noms, NAT traduit les adresses.",
+                        "Étape 4 (Mini-Quiz) : Testez vos bases réseaux avec le mini-quiz."
+                    ]
+                },
+                explanation: {
+                    so: "Switch wuxuu isku xiraa aaladaha hal LAN ah isagoo adeegsanaya MAC address, halka Router uu isku xiro shabakado kala duwan isagoo adeegsanaya IP address.",
+                    en: "Switches forward frames within a local LAN using MAC addresses, while routers route packets across distinct IP networks.",
+                    fr: "Les commutateurs acheminent les trames dans un LAN via les adresses MAC, tandis que les routeurs relient les réseaux IP."
+                },
+                codeSnippet: `# Check IP address, default route, and DNS resolution\nip -br addr show\nip route show default\ndig +short example.org A`,
+                quiz: [
+                    {
+                        q: {
+                            so: "Adeeggee (service) ayaa magaca website-ka (sida example.org) u beddela IP address?",
+                            en: "Which service translates a domain name like example.org into an IP address?",
+                            fr: "Quel service traduit un nom de domaine comme example.org en adresse IP ?"
+                        },
+                        options: {
+                            so: [
+                                "DNS (Domain Name System)",
+                                "ARP (Address Resolution Protocol)",
+                                "NAT (Network Address Translation)"
+                            ],
+                            en: [
+                                "DNS (Domain Name System)",
+                                "ARP (Address Resolution Protocol)",
+                                "NAT (Network Address Translation)"
+                            ],
+                            fr: [
+                                "DNS (Domain Name System)",
+                                "ARP (Address Resolution Protocol)",
+                                "NAT (Network Address Translation)"
+                            ]
+                        },
+                        correct: 0
+                    }
+                ]
+            },
+            {
+                id: 336,
+                codeNum: "336",
+                category: "Cybersecurity",
+                badgeLabel: "Cybersecurity",
+                level: "Beginner",
+                badgeClass: "text-purple-300 bg-purple-500/15 border-purple-400/30",
+                icon: "fa-shield-halved",
+                title: {
+                    so: "#336 • Cybersecurity: CIA Triad, Encryption, Firewalls & Linux Defense",
+                    en: "#336 • Cybersecurity: CIA Triad, Encryption, Firewalls & Linux Defense",
+                    fr: "#336 • Cybersécurité : Triade CIA, Chiffrement, Pare-feu & Sécurité Linux"
+                },
+                summary: {
+                    so: "Baro mabaadi'da difaaca dhijitaalka ah: CIA Triad, Authentication & Encryption, Firewalls, iyo Linux Hardening.",
+                    en: "Learn core defensive security: CIA Triad, authentication & encryption, firewalls, and Linux hardening.",
+                    fr: "Maîtrisez les bases défensives : triade CIA, chiffrement/authentification, pare-feu et durcissement Linux."
+                },
+                steps: {
+                    so: [
+                        "Étape 1 (CIA Triad): Confidentiality (qarsoodinimo), Integrity (saxnaan xogeed), iyo Availability (helitaan joogto ah).",
+                        "Étape 2 (Auth & Encryption): Isticmaal MFA, passwords adag, TLS/HTTPS, iyo hashing ammaan ah.",
+                        "Étape 3 (Firewalls): Xir dekedaha (ports) aan loo baahnayn oo oggolow kuwa muhiimka ah sida HTTPS (443).",
+                        "Étape 4 (Mini-Quiz): Ka jawaab su'aasha Cybersecurity ee hoose."
+                    ],
+                    en: [
+                        "Étape 1 (CIA Triad): Balance Confidentiality, Integrity, and Availability across systems and data.",
+                        "Étape 2 (Auth & Encryption): Enforce MFA, strong credentials, TLS in transit, and encryption at rest.",
+                        "Étape 3 (Firewalls): Default-deny unneeded inbound ports and allow only required services.",
+                        "Étape 4 (Mini-Quiz): Answer the security check below."
+                    ],
+                    fr: [
+                        "Étape 1 (Triade CIA) : Assurez Confidentialité, Intégrité et Disponibilité.",
+                        "Étape 2 (Auth & Chiffrement) : Activez le MFA, utilisez TLS et chiffrez les données sensibles.",
+                        "Étape 3 (Pare-feu) : Bloquez les ports inutiles et autorisez uniquement les services nécessaires.",
+                        "Étape 4 (Mini-Quiz) : Validez vos bases cybersécurité."
+                    ]
+                },
+                explanation: {
+                    so: "Amniga xogtu maaha hal qalab oo keliya; waa isku-darka xeerar sax ah, maareynta oggolaanshaha (Least Privilege), iyo kormeer joogto ah.",
+                    en: "Effective security combines least privilege, encryption, firewall rules, timely patching, and log monitoring.",
+                    fr: "Une sécurité efficace combine moindre privilège, chiffrement, règles pare-feu, mises à jour et surveillance."
+                },
+                codeSnippet: `# Basic firewall & SSH key permission check\nsudo ufw default deny incoming\nsudo ufw allow 443/tcp\nchmod 600 ~/.ssh/id_ed25519`,
+                quiz: [
+                    {
+                        q: {
+                            so: "Xarafka 'I' ee CIA Triad wuxuu u taagan yahay maxay?",
+                            en: "What does the 'I' stand for in the CIA Triad?",
+                            fr: "Que signifie le 'I' dans la triade CIA ?"
+                        },
+                        options: {
+                            so: [
+                                "Integrity (in xogta aan la beddelin ama la faragelinin si sharci darro ah)",
+                                "Internet (xawaaraha browser-ka)",
+                                "Installation (rakibaadda software-ka)"
+                            ],
+                            en: [
+                                "Integrity (accuracy and trustworthiness of data)",
+                                "Internet (browser speed)",
+                                "Installation (software setup)"
+                            ],
+                            fr: [
+                                "Intégrité (exactitude et non-altération des données)",
+                                "Internet (vitesse du navigateur)",
+                                "Installation (déploiement logiciel)"
+                            ]
+                        },
+                        correct: 0
+                    }
+                ]
+            }
+        ];
+
+        // Step-by-step (étape par étape) study guides for IPv4 Subnetting, Python, and Cybersecurity
+        const stepByStepGuides = [
+            {
+                id: "guide-subnetting",
+                badge: "Networking • IPv4 Subnetting",
+                badgeClass: "text-emerald-300 bg-emerald-500/15 border-emerald-400/30",
+                title: {
+                    so: "Étape par Étape: Xisaabinta IPv4 Subnetting (/26)",
+                    en: "Étape par Étape: Calculating IPv4 Subnetting (/26)",
+                    fr: "Étape par Étape : Calculer un Sous-réseau IPv4 (/26)"
+                },
+                steps: {
+                    so: [
+                        "Étape 1: Qaado shabakadda 192.168.10.0/26. Wadarta bits ee IPv4 waa 32.",
+                        "Étape 2: Host bits = 32 - 26 = 6 bits. Wadarta IP-yada = 2^6 = 64 addresses.",
+                        "Étape 3: Ka jar Network ID (.0) iyo Broadcast (.63) -> 64 - 2 = 62 usable host IPs (.1 ilaa .62).",
+                        "Étape 4: Subnet mask-ga /26 waa 255.255.255.192 (256 - 64 = 192)."
+                    ],
+                    en: [
+                        "Étape 1: Take network 192.168.10.0/26. Total IPv4 address bits = 32.",
+                        "Étape 2: Host bits = 32 - 26 = 6 bits. Total block size = 2^6 = 64 IPs.",
+                        "Étape 3: Subtract Network (.0) and Broadcast (.63) -> 62 usable host IPs (.1 to .62).",
+                        "Étape 4: Subnet mask for /26 is 255.255.255.192 (256 - 64 = 192)."
+                    ],
+                    fr: [
+                        "Étape 1 : Soit le réseau 192.168.10.0/26. Une adresse IPv4 compte 32 bits.",
+                        "Étape 2 : Bits hôtes = 32 - 26 = 6 bits. Taille du bloc = 2^6 = 64 adresses.",
+                        "Étape 3 : Retirez l'adresse réseau (.0) et broadcast (.63) -> 62 IP utilisables (.1 à .62).",
+                        "Étape 4 : Le masque /26 est 255.255.255.192 (256 - 64 = 192)."
+                    ]
+                },
+                sample: `Network:   192.168.10.0/26\nMask:      255.255.255.192\nUsable:    192.168.10.1 - 192.168.10.62 (62 hosts)\nBroadcast: 192.168.10.63`
+            },
+            {
+                id: "guide-python",
+                badge: "Programming • Python",
+                badgeClass: "text-sky-300 bg-sky-500/15 border-sky-400/30",
+                title: {
+                    so: "Étape par Étape: Dhismaha Function Faa'iido Leh oo Python ah",
+                    en: "Étape par Étape: Building a Clean Python Function",
+                    fr: "Étape par Étape : Écrire une Fonction Python Propre"
+                },
+                steps: {
+                    so: [
+                        "Étape 1: Qor magaca function-ka (`def classify_grade(score):`) iyo parameter-ka uu qaadanayo.",
+                        "Étape 2: Hubi xaaladaha (input validation) si uusan koodhku u dhicin marka xog khaldan la geliyo.",
+                        "Étape 3: Isticmaal `if / elif / else` si aad u kala saarto natiijooyinka.",
+                        "Étape 4: Ku soo celi (`return`) natiijada oo ku tijaabi qiimayaal kala duwan."
+                    ],
+                    en: [
+                        "Étape 1: Define the function signature (`def classify_grade(score):`) and input parameter.",
+                        "Étape 2: Validate inputs early so invalid ranges are handled safely.",
+                        "Étape 3: Use `if / elif / else` branches for clear decision logic.",
+                        "Étape 4: `return` the result and test it with sample scores."
+                    ],
+                    fr: [
+                        "Étape 1 : Définissez la fonction (`def classify_grade(score):`) et son paramètre.",
+                        "Étape 2 : Validez la saisie pour éviter les valeurs hors limites.",
+                        "Étape 3 : Utilisez `if / elif / else` pour structurer les décisions.",
+                        "Étape 4 : Renvoyez (`return`) le résultat et testez plusieurs cas."
+                    ]
+                },
+                sample: `def classify_grade(score):\n    if score < 0 or score > 100:\n        return "Invalid"\n    return "Pass" if score >= 50 else "Retake"\n\nprint(classify_grade(78)) # Pass`
+            },
+            {
+                id: "guide-cyber",
+                badge: "Cybersecurity • Defense",
+                badgeClass: "text-purple-300 bg-purple-500/15 border-purple-400/30",
+                title: {
+                    so: "Étape par Étape: Ilaalinta Koontada & Server-ka (Cybersecurity)",
+                    en: "Étape par Étape: Securing Accounts & Servers",
+                    fr: "Étape par Étape : Sécuriser Comptes & Serveurs"
+                },
+                steps: {
+                    so: [
+                        "Étape 1: Dhaqan-geli Least Privilege — qof walba ha helo oo keliya oggolaanshaha uu u baahan yahay.",
+                        "Étape 2: Daar Multi-Factor Authentication (MFA) oo isticmaal password maareeye (password manager).",
+                        "Étape 3: Cusboonaysii nidaamka (updates/patches) si loo xiro daldaloollada (vulnerabilities) la ogaaday.",
+                        "Étape 4: La soco logs-ka (auth/firewall logs) oo samee backup-yo (3-2-1 rule) joogto ah."
+                    ],
+                    en: [
+                        "Étape 1: Apply Least Privilege — grant only the permissions required for each role.",
+                        "Étape 2: Enable Multi-Factor Authentication (MFA) and use unique strong credentials.",
+                        "Étape 3: Apply security patches promptly to close known vulnerabilities.",
+                        "Étape 4: Review security logs and maintain tested backups following the 3-2-1 rule."
+                    ],
+                    fr: [
+                        "Étape 1 : Appliquez le moindre privilège — accordez uniquement les droits nécessaires.",
+                        "Étape 2 : Activez le MFA et utilisez des mots de passe robustes et uniques.",
+                        "Étape 3 : Installez les correctifs de sécurité pour combler les failles.",
+                        "Étape 4 : Surveillez les journaux et testez vos sauvegardes (règle 3-2-1)."
+                    ]
+                },
+                sample: `# Check failed SSH login attempts & active firewall rules\ngrep -i "failed password" /var/log/auth.log | tail -n 5\nsudo ufw status verbose`
+            }
+        ];
+
+        // Domain blueprints for generating all 500 step-by-step free courses (#001 to #500)
+        const domainBlueprints = {
+            Programming: {
+                rangeStart: 1,
+                rangeEnd: 170,
+                badgeClass: "text-sky-300 bg-sky-500/15 border-sky-400/30",
+                icon: "fa-code",
+                topics: [
+                    {
+                        key: "HTML & CSS Foundations",
+                        soTitle: "HTML5 & CSS3: Qaab-dhismeedka & Naqshadda",
+                        enTitle: "HTML5 & CSS3: Structure & Responsive Design",
+                        frTitle: "HTML5 & CSS3 : Structure & Design Responsive",
+                        code: `<div class="box">HTML5 + CSS3</div>\n<style>.box { padding: 12px; border-radius: 8px; }</style>`
+                    },
+                    {
+                        key: "JavaScript Core & DOM",
+                        soTitle: "JavaScript: Variables, Functions & DOM",
+                        enTitle: "JavaScript: Variables, Functions & DOM",
+                        frTitle: "JavaScript : Variables, Fonctions & DOM",
+                        code: `const sum = (a, b) => a + b;\nconsole.log(sum(10, 25));`
+                    },
+                    {
+                        key: "Python Programming",
+                        soTitle: "Python: Aasaaska, Lists, Loops & Functions",
+                        enTitle: "Python: Basics, Lists, Loops & Functions",
+                        frTitle: "Python : Bases, Listes, Boucles & Fonctions",
+                        code: `items = ["html", "css", "js", "python"]\nfor item in items:\n    print(item.upper())`
+                    },
+                    {
+                        key: "SQL & Relational Data",
+                        soTitle: "SQL: SELECT, WHERE, JOIN & Filtering",
+                        enTitle: "SQL: SELECT, WHERE, JOIN & Filtering",
+                        frTitle: "SQL : SELECT, WHERE, JOIN & Filtrage",
+                        code: `SELECT title, category FROM courses WHERE is_free = 1 LIMIT 5;`
+                    },
+                    {
+                        key: "Git & Version Control",
+                        soTitle: "Git: Branching, Commits & Collaboration",
+                        enTitle: "Git: Branching, Commits & Collaboration",
+                        frTitle: "Git : Branches, Commits & Collaboration",
+                        code: `git status\ngit add .\ngit commit -m "Complete step-by-step module"`
+                    }
+                ]
+            },
+            Networking: {
+                rangeStart: 171,
+                rangeEnd: 335,
+                badgeClass: "text-emerald-300 bg-emerald-500/15 border-emerald-400/30",
+                icon: "fa-network-wired",
+                topics: [
+                    {
+                        key: "OSI & TCP/IP Model",
+                        soTitle: "OSI 7 Layers & TCP/IP Encapsulation",
+                        enTitle: "OSI 7 Layers & TCP/IP Encapsulation",
+                        frTitle: "Modèle OSI 7 Couches & TCP/IP",
+                        code: `ping -c 4 8.8.8.8\nss -tulnp`
+                    },
+                    {
+                        key: "IPv4 Subnetting & CIDR",
+                        soTitle: "IPv4 Subnetting, CIDR & Usable Hosts",
+                        enTitle: "IPv4 Subnetting, CIDR & Usable Hosts",
+                        frTitle: "Sous-réseaux IPv4, CIDR & Hôtes",
+                        code: `ip -br addr show\nipcalc 192.168.10.0/26`
+                    },
+                    {
+                        key: "Switching, VLANs & Routing",
+                        soTitle: "Switching, VLANs & Static/Dynamic Routing",
+                        enTitle: "Switching, VLANs & Routing Basics",
+                        frTitle: "Commutation, VLANs & Routage",
+                        code: `ip route show\ntraceroute -n 1.1.1.1`
+                    },
+                    {
+                        key: "DNS, DHCP & NAT Services",
+                        soTitle: "DNS Resolution, DHCP Lease & NAT/PAT",
+                        enTitle: "DNS Resolution, DHCP Lease & NAT/PAT",
+                        frTitle: "Résolution DNS, Bail DHCP & NAT/PAT",
+                        code: `dig +short example.org A\nnslookup example.org`
+                    }
+                ]
+            },
+            Cybersecurity: {
+                rangeStart: 336,
+                rangeEnd: 500,
+                badgeClass: "text-purple-300 bg-purple-500/15 border-purple-400/30",
+                icon: "fa-shield-halved",
+                topics: [
+                    {
+                        key: "CIA Triad & Risk Basics",
+                        soTitle: "CIA Triad, Threats, Vulnerabilities & Risk",
+                        enTitle: "CIA Triad, Threats, Vulnerabilities & Risk",
+                        frTitle: "Triade CIA, Menaces, Vulnérabilités & Risques",
+                        code: `# Risk = Likelihood x Impact\n# Protect Confidentiality, Integrity & Availability`
+                    },
+                    {
+                        key: "Encryption, Hashing & Auth",
+                        soTitle: "Hashing, Encryption, TLS & MFA",
+                        enTitle: "Hashing, Encryption, TLS & MFA",
+                        frTitle: "Hachage, Chiffrement, TLS & MFA",
+                        code: `printf "ali-academy" | sha256sum`
+                    },
+                    {
+                        key: "Firewalls & Network Defense",
+                        soTitle: "Firewalls, ACLs & Port Filtering",
+                        enTitle: "Firewalls, ACLs & Port Filtering",
+                        frTitle: "Pare-feu, ACL & Filtrage de Ports",
+                        code: `sudo ufw default deny incoming\nsudo ufw allow 443/tcp`
+                    },
+                    {
+                        key: "Linux Security & Hardening",
+                        soTitle: "Linux Permissions, SSH Keys & Log Review",
+                        enTitle: "Linux Permissions, SSH Keys & Log Review",
+                        frTitle: "Permissions Linux, Clés SSH & Journaux",
+                        code: `chmod 600 ~/.ssh/id_ed25519\nsudo tail -n 15 /var/log/auth.log`
+                    }
+                ]
+            }
+        };
+
+        // Generate all 500 step-by-step courses (#001 to #500), merging detailed core modules
+        function generateFiveHundredCourses() {
+            const coreById = new Map(coreDetailedCourses.map(c => [c.id, c]));
+            const list = [];
+            const levels = ["Beginner", "Intermediate", "Advanced"];
+
+            ["Programming", "Networking", "Cybersecurity"].forEach(cat => {
+                const bp = domainBlueprints[cat];
+                const totalInCat = bp.rangeEnd - bp.rangeStart + 1;
+
+                for (let idx = 0; idx < totalInCat; idx++) {
+                    const num = bp.rangeStart + idx;
+                    if (coreById.has(num)) {
+                        list.push(coreById.get(num));
+                        continue;
+                    }
+
+                    const codeNum = String(num).padStart(3, "0");
+                    const topic = bp.topics[idx % bp.topics.length];
+                    const partNum = Math.floor(idx / bp.topics.length) + 1;
+                    const level = levels[idx % levels.length];
+
+                    list.push({
+                        id: num,
+                        codeNum,
+                        category: cat,
+                        badgeLabel: cat,
+                        level,
+                        badgeClass: bp.badgeClass,
+                        icon: bp.icon,
+                        title: {
+                            so: `#${codeNum} • ${topic.soTitle} (Étape ${partNum})`,
+                            en: `#${codeNum} • ${topic.enTitle} (Part ${partNum})`,
+                            fr: `#${codeNum} • ${topic.frTitle} (Partie ${partNum})`
+                        },
+                        summary: {
+                            so: `Koorso bilaash ah (étape par étape) oo ku saabsan ${topic.key} — baro fikradda, tijaabi koodhka/CLI, oo qaado mini-quiz.`,
+                            en: `Free step-by-step module on ${topic.key} — follow the 4 steps, run the code/CLI example, and take the mini-quiz.`,
+                            fr: `Module gratuit étape par étape sur ${topic.key} — suivez les 4 étapes, testez l'exemple et passez le mini-quiz.`
+                        },
+                        steps: {
+                            so: [
+                                `Étape 1 (Fikradda): Faham sida ${topic.key} u shaqeeyo iyo halka looga baahan yahay.`,
+                                `Étape 2 (Qaabka): Baro xeerarka muhiimka ah ee qaybta ${partNum}.`,
+                                `Étape 3 (Tijaabo): Akhri tusaalaha hoose oo ku celi deegaankaaga.`,
+                                `Étape 4 (Mini-Quiz): Ka jawaab su'aasha hoose si aad u hubiso fahamkaaga.`
+                            ],
+                            en: [
+                                `Étape 1 (Concept): Understand how ${topic.key} works and where it is applied.`,
+                                `Étape 2 (Structure): Learn key rules and conventions for Part ${partNum}.`,
+                                `Étape 3 (Practice): Inspect the example below and test it in a safe lab.`,
+                                `Étape 4 (Mini-Quiz): Answer the question below to verify comprehension.`
+                            ],
+                            fr: [
+                                `Étape 1 (Concept) : Comprenez le rôle de ${topic.key} en pratique.`,
+                                `Étape 2 (Méthode) : Maîtrisez les règles clés de la Partie ${partNum}.`,
+                                `Étape 3 (Pratique) : Étudiez l'exemple ci-dessous et testez-le.`,
+                                `Étape 4 (Mini-Quiz) : Répondez au mini-quiz pour valider vos acquis.`
+                            ]
+                        },
+                        explanation: {
+                            so: `Koorsada #${codeNum} waxay ka tirsan tahay ${cat} (${level}). Ku celcelinta tallaabooyinka ${topic.key} waxay xoojisaa xirfaddaada dhabta ah.`,
+                            en: `Course #${codeNum} is part of ${cat} (${level}). Practicing each step on ${topic.key} builds practical confidence.`,
+                            fr: `Le cours #${codeNum} appartient à ${cat} (${level}). La pratique progressive de ${topic.key} renforce la maîtrise.`
+                        },
+                        codeSnippet: topic.code,
+                        quiz: [
+                            {
+                                q: {
+                                    so: `Maxaa muhiim u ah marka la dhammaystirayo casharka #${codeNum} (${topic.key})?`,
+                                    en: `What matters most when completing lesson #${codeNum} (${topic.key})?`,
+                                    fr: `Quel est l'essentiel pour valider le cours #${codeNum} (${topic.key}) ?`
+                                },
+                                options: {
+                                    so: [
+                                        "Fahamka tallaabooyinka iyo tijaabinta koodhka/amarrada",
+                                        "In aan la tijaabin tusaalaha",
+                                        "In la iska dhaafo imtixaanka yar"
+                                    ],
+                                    en: [
+                                        "Understanding the steps and practicing the example",
+                                        "Skipping hands-on practice completely",
+                                        "Ignoring the mini-quiz check"
+                                    ],
+                                    fr: [
+                                        "Comprendre les étapes et tester l'exemple",
+                                        "Ignorer la mise en pratique",
+                                        "Passer le mini-quiz sans répondre"
+                                    ]
+                                },
+                                correct: 0
+                            }
+                        ]
+                    });
+                }
+            });
+
+            return list.sort((a, b) => a.id - b.id);
+        }
+
+        const allCourses = generateFiveHundredCourses();
+        filteredCourses = [...allCourses];
+
+        // Render the 5 detailed core courses (HTML/CSS, JavaScript, Python, Computer Networking, Cybersecurity)
+        function renderCoreFeaturedGrid() {
+            const container = document.getElementById("core-featured-grid");
+            if (!container) return;
+            const dict = uiLabels[currentLang];
+
+            container.innerHTML = coreDetailedCourses.map(course => {
+                const isDone = learningProgress.completedIds.includes(course.id);
+                return `
+                    <article class="glass-panel rounded-2xl p-6 border ${isDone ? "border-emerald-400/50" : "border-slate-800"} hover:border-sky-400/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold border ${course.badgeClass}">
+                                    ${course.badgeLabel} • FREE
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">#${course.codeNum}</span>
+                            </div>
+
+                            <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug mb-2">
+                                ${escapeHtml(course.title[currentLang] || course.title.en)}
+                            </h3>
+
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                                ${escapeHtml(course.summary[currentLang] || course.summary.en)}
+                            </p>
+                        </div>
+
+                        <button type="button" onclick="openLessonModal(${course.id})" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-sky-500 text-sky-300 hover:text-slate-950 border border-sky-500/30 font-bold text-xs sm:text-sm transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-play-circle"></i>
+                            <span>${dict.btn_open_lesson}</span>
+                        </button>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Render step-by-step study guides for IPv4 Subnetting, Python, and Cybersecurity
+        function renderStudyGuidesGrid() {
+            const container = document.getElementById("study-guides-grid");
+            if (!container) return;
+
+            container.innerHTML = stepByStepGuides.map(guide => {
+                const stepsHtml = (guide.steps[currentLang] || guide.steps.en).map(s => `
+                    <li class="text-xs sm:text-sm text-slate-200 leading-relaxed bg-slate-950/75 border border-slate-800/80 rounded-xl p-2.5">
+                        ${escapeHtml(s)}
+                    </li>
+                `).join("");
+
+                return `
+                    <article class="glass-panel rounded-2xl p-6 border border-slate-800 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold border ${guide.badgeClass}">
+                                ${escapeHtml(guide.badge)}
+                            </span>
+                            <h3 class="text-lg font-extrabold text-white leading-snug">
+                                ${escapeHtml(guide.title[currentLang] || guide.title.en)}
+                            </h3>
+                            <ul class="space-y-2">
+                                ${stepsHtml}
+                            </ul>
+                        </div>
+
+                        <pre class="p-3.5 rounded-xl bg-[#050811] border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed"><code>${escapeHtml(guide.sample)}</code></pre>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // Render a crisp SVG/Canvas portrait data URL when no custom photo is uploaded yet
+        function createDefaultFounderDataUrl() {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+                    <defs>
+                        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0b1528"/>
+                            <stop offset="100%" stop-color="#062e24"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="320" height="320" fill="url(#bgGrad)"/>
+                    <circle cx="160" cy="118" r="52" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+                    <rect x="112" y="98" width="96" height="30" rx="10" fill="#060a14" stroke="#34d399" stroke-width="3"/>
+                    <path d="M68 290 C68 228 108 192 160 192 C212 192 252 228 252 290" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+                    <text x="160" y="252" text-anchor="middle" fill="#34d399" font-size="34" font-weight="800" font-family="Inter, sans-serif">AA</text>
+                </svg>
+            `.trim();
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        // Handle user photo upload and apply to BOTH Profile avatar AND full-page Background
+        function handlePhotoUpload(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                showToast("Error", "Please choose a valid image file (JPG, PNG, WebP).");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target?.result;
+                if (!dataUrl || typeof dataUrl !== "string") return;
+
+                try {
+                    localStorage.setItem("ali_academy_custom_photo", dataUrl);
+                } catch (err) {
+                    console.warn("Could not save photo to localStorage:", err);
+                }
+
+                applyCustomPhotoToUI(dataUrl);
+                showToast(uiLabels[currentLang].nav_home, uiLabels[currentLang].toast_photo_saved);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Apply photo data URL to Profile avatar and full-page Background layer
+        function applyCustomPhotoToUI(dataUrl) {
+            const profileImg = document.getElementById("founder-profile-img");
+            const defaultSvg = document.getElementById("founder-default-svg");
+            const bgLayer = document.getElementById("custom-bg-layer");
+
+            if (dataUrl) {
+                if (profileImg) {
+                    profileImg.src = dataUrl;
+                    profileImg.classList.remove("hidden");
+                }
+                if (defaultSvg) {
+                    defaultSvg.classList.add("hidden");
+                }
+                if (bgLayer) {
+                    bgLayer.style.backgroundImage = `url("${dataUrl}")`;
+                }
+            } else {
+                const fallbackUrl = createDefaultFounderDataUrl();
+                if (profileImg) {
+                    profileImg.removeAttribute("src");
+                    profileImg.classList.add("hidden");
+                }
+                if (defaultSvg) {
+                    defaultSvg.classList.remove("hidden");
+                }
+                if (bgLayer) {
+                    bgLayer.style.backgroundImage = `url("${fallbackUrl}")`;
+                }
+            }
+        }
+
+        // Reset uploaded photo
+        function clearUploadedPhoto() {
+            try {
+                localStorage.removeItem("ali_academy_custom_photo");
+            } catch (err) {
+                console.warn(err);
+            }
+            const input = document.getElementById("photo-upload-input");
+            if (input) input.value = "";
+            applyCustomPhotoToUI("");
+        }
+
+        // Switch language across entire UI, core courses, guides, 500 catalog, and modal
+        function switchLanguage(lang) {
+            if (!uiLabels[lang]) return;
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            ["so", "en", "fr"].forEach(code => {
+                const btn = document.getElementById(`lang-btn-${code}`);
+                if (!btn) return;
+                if (code === lang) {
+                    btn.className = "px-2.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 transition-all";
+                } else {
+                    btn.className = "px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white transition-all";
+                }
+            });
+
+            const dict = uiLabels[lang];
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            const searchInput = document.getElementById("course-search-input");
+            if (searchInput) searchInput.placeholder = dict.search_placeholder;
+
+            const termBadge = document.getElementById("terminal-lang-badge");
+            if (termBadge) termBadge.textContent = lang.toUpperCase();
+
+            const termLine = document.getElementById("terminal-dynamic-line");
+            if (termLine) termLine.textContent = dict.terminal_line;
+
+            renderCoreFeaturedGrid();
+            renderStudyGuidesGrid();
+            renderCoursesGrid();
+        }
+
+        // Category filter
+        function setCategoryFilter(category) {
+            activeCategory = category;
+            visibleLimit = 12;
+            document.querySelectorAll(".cat-filter-btn").forEach(btn => {
+                const btnCat = btn.getAttribute("data-cat");
+                if (btnCat === category) {
+                    btn.className = "cat-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition-all";
+                } else {
+                    btn.className = "cat-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-400 transition-all";
+                }
+            });
+            applyCourseFilters();
+        }
+
+        // Difficulty filter
+        function setLevelFilter(level) {
+            activeLevel = level || "ALL";
+            visibleLimit = 12;
+            applyCourseFilters();
+        }
+
+        // Search + filter across all 500 courses
+        function applyCourseFilters() {
+            const rawQuery = (document.getElementById("course-search-input")?.value || "").trim().toLowerCase();
+            const cleanNumQuery = rawQuery.replace(/^#/, "");
+
+            filteredCourses = allCourses.filter(course => {
+                const matchesCat = activeCategory === "ALL" || course.category === activeCategory;
+                const matchesLvl = activeLevel === "ALL" || course.level === activeLevel;
+
+                if (!rawQuery) return matchesCat && matchesLvl;
+
+                const titleStr = (course.title[currentLang] || course.title.en).toLowerCase();
+                const summaryStr = (course.summary[currentLang] || course.summary.en).toLowerCase();
+                const matchesQuery =
+                    course.codeNum.includes(cleanNumQuery) ||
+                    String(course.id) === cleanNumQuery ||
+                    titleStr.includes(rawQuery) ||
+                    summaryStr.includes(rawQuery) ||
+                    course.category.toLowerCase().includes(rawQuery);
+
+                return matchesCat && matchesLvl && matchesQuery;
+            });
+
+            renderCoursesGrid();
+        }
+
+        function jumpToCourseNumber() {
+            const input = document.getElementById("jump-course-input");
+            const num = parseInt(input?.value || "", 10);
+            if (!Number.isFinite(num) || num < 1 || num > 500) {
+                showToast("1 – 500", "Enter a valid course number from 1 to 500.");
+                return;
+            }
+            openLessonModal(num);
+        }
+
+        function openRandomCourse() {
+            const randIdx = Math.floor(Math.random() * allCourses.length);
+            openLessonModal(allCourses[randIdx].id);
+        }
+
+        function loadMoreCourses() {
+            visibleLimit += 12;
+            renderCoursesGrid();
+        }
+
+        function showAllMatchingCourses() {
+            visibleLimit = filteredCourses.length || 12;
+            renderCoursesGrid();
+        }
+
+        function updateProgressCounter() {
+            const el = document.getElementById("completed-count-label");
+            if (el) {
+                el.textContent = String(learningProgress.completedIds.length);
+            }
+        }
+
+        function renderCoursesGrid() {
+            const grid = document.getElementById("courses-grid");
+            const countText = document.getElementById("showing-count-text");
+            const loadMoreBtn = document.getElementById("load-more-btn");
+            if (!grid) return;
+
+            updateProgressCounter();
+            const dict = uiLabels[currentLang];
+            const slice = filteredCourses.slice(0, visibleLimit);
+
+            if (countText) {
+                countText.textContent = `Showing ${slice.length} of ${filteredCourses.length} matching courses (Total: 500 Free)`;
+            }
+
+            if (loadMoreBtn) {
+                if (slice.length >= filteredCourses.length) {
+                    loadMoreBtn.classList.add("opacity-50", "pointer-events-none");
+                } else {
+                    loadMoreBtn.classList.remove("opacity-50", "pointer-events-none");
+                }
+            }
+
+            if (slice.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-panel rounded-2xl p-8 text-center text-slate-400 text-sm">
+                        No courses match your current search or filter.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = slice.map(course => {
+                const isDone = learningProgress.completedIds.includes(course.id);
+                return `
+                    <article class="glass-panel rounded-2xl p-6 border ${isDone ? "border-emerald-400/50" : "border-slate-800"} hover:border-sky-400/50 transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold border ${course.badgeClass}">
+                                    ${course.badgeLabel || course.category} • FREE
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">${course.level}</span>
+                            </div>
+
+                            <div class="flex items-start space-x-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-sky-400 shrink-0 mt-0.5">
+                                    <i class="fa-solid ${course.icon}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                                        ${escapeHtml(course.title[currentLang] || course.title.en)}
+                                    </h3>
+                                    ${isDone ? `<span class="inline-block mt-1 text-[11px] font-bold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>${dict.completed_word}</span>` : ""}
+                                </div>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+                                ${escapeHtml(course.summary[currentLang] || course.summary.en)}
+                            </p>
+                        </div>
+
+                        <button type="button" onclick="openLessonModal(${course.id})" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-sky-500 text-sky-300 hover:text-slate-950 border border-sky-500/30 font-bold text-xs sm:text-sm transition-all flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span>${dict.btn_open_lesson}</span>
+                        </button>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function openLessonModal(courseId) {
+            const course = allCourses.find(c => c.id === courseId);
+            if (!course) return;
+
+            const dict = uiLabels[currentLang];
+            const modal = document.getElementById("lesson-modal");
+            const container = document.getElementById("lesson-modal-content");
+
+            const stepsListHtml = (course.steps[currentLang] || course.steps.en).map(stepLine => `
+                <li class="p-3 rounded-xl bg-slate-950/80 border border-slate-800/90 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    ${escapeHtml(stepLine)}
+                </li>
+            `).join("");
+
+            const quizHtml = course.quiz.map((item, qIdx) => {
+                const opts = item.options[currentLang] || item.options.en;
+                const optionsHtml = opts.map((opt, optIdx) => `
+                    <button type="button" onclick="checkQuizAnswer(${course.id}, ${qIdx}, ${optIdx}, this)" class="quiz-opt-${qIdx} w-full text-left px-4 py-2.5 rounded-xl bg-slate-950/90 hover:bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 transition-all">
+                        ${escapeHtml(opt)}
+                    </button>
+                `).join("");
+
+                return `
+                    <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4 space-y-2.5">
+                        <div class="text-xs sm:text-sm font-bold text-white">
+                            ${qIdx + 1}. ${escapeHtml(item.q[currentLang] || item.q.en)}
+                        </div>
+                        <div class="space-y-2">
+                            ${optionsHtml}
+                        </div>
+                        <div id="quiz-feedback-${qIdx}" class="text-xs font-semibold pt-1"></div>
+                    </div>
+                `;
+            }).join("");
+
+            container.innerHTML = `
+                <div>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold border ${course.badgeClass}">${course.badgeLabel || course.category} • ${course.level} • FREE</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-2">${escapeHtml(course.title[currentLang] || course.title.en)}</h3>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-sky-400">${dict.lesson_steps_heading}</h4>
+                    <ul class="space-y-2">${stepsListHtml}</ul>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-amber-300">${dict.lesson_notes_heading}</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
+                        ${escapeHtml(course.explanation[currentLang] || course.explanation.en)}
+                    </p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-emerald-400">${dict.lesson_code_heading}</h4>
+                    <pre class="p-4 rounded-2xl bg-[#050811] border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed"><code>${escapeHtml(course.codeSnippet)}</code></pre>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-purple-400">${dict.lesson_quiz_heading}</h4>
+                    ${quizHtml}
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                    <button type="button" onclick="markCourseCompleted(${course.id})" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition-all">
+                        ${dict.btn_mark_complete}
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove("hidden");
+        }
+
+        function markCourseCompleted(courseId) {
+            if (!learningProgress.completedIds.includes(courseId)) {
+                learningProgress.completedIds.push(courseId);
+                saveProgress();
+                renderCoreFeaturedGrid();
+                renderCoursesGrid();
+            }
+            closeLessonModal();
+            showToast(uiLabels[currentLang].completed_word, `#${String(courseId).padStart(3, "0")}`);
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem("ali_academy_500_progress", JSON.stringify(learningProgress));
+            } catch (err) {
+                console.warn("Could not save progress:", err);
+            }
+        }
+
+        function checkQuizAnswer(courseId, qIdx, chosenIdx, btnEl) {
+            const course = allCourses.find(c => c.id === courseId);
+            if (!course) return;
+
+            const question = course.quiz[qIdx];
+            const feedback = document.getElementById(`quiz-feedback-${qIdx}`);
+            const allButtons = document.querySelectorAll(`.quiz-opt-${qIdx}`);
+
+            allButtons.forEach(b => {
+                b.classList.remove("border-emerald-400", "bg-emerald-500/20", "text-emerald-200", "border-rose-400", "bg-rose-500/20", "text-rose-200");
+            });
+
+            if (chosenIdx === question.correct) {
+                btnEl.classList.add("border-emerald-400", "bg-emerald-500/20", "text-emerald-200");
+                learningProgress.quizScores[`${courseId}-${qIdx}`] = 1;
+                saveProgress();
+                if (feedback) {
+                    feedback.className = "text-xs font-bold text-emerald-400 pt-1";
+                    feedback.textContent = currentLang === "fr" ? "Correct ! Bonne réponse." : currentLang === "en" ? "Correct! Great job." : "Waa sax! Jawaabtaadu way sax tahay.";
+                }
+            } else {
+                btnEl.classList.add("border-rose-400", "bg-rose-500/20", "text-rose-200");
+                if (feedback) {
+                    feedback.className = "text-xs font-bold text-rose-400 pt-1";
+                    feedback.textContent = currentLang === "fr" ? "Incorrect, essayez encore." : currentLang === "en" ? "Not quite, try another option." : "Isku day doorasho kale.";
+                }
+            }
+        }
+
+        function closeLessonModal() {
+            document.getElementById("lesson-modal")?.classList.add("hidden");
+        }
+
+        function openRegistrationModal() {
+            document.getElementById("registration-modal")?.classList.remove("hidden");
+        }
+
+        function closeRegistrationModal() {
+            document.getElementById("registration-modal")?.classList.add("hidden");
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("mobile-menu")?.classList.toggle("hidden");
+        }
+
+        function closeMobileMenu() {
+            document.getElementById("mobile-menu")?.classList.add("hidden");
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Free student registration generating AA-FREE-XXXX Student ID
+        function handleRegistrationSubmit(event, source) {
+            event.preventDefault();
+            try {
+                const formData = new FormData(event.target);
+                const fullName = String(formData.get("fullName") || "").trim();
+                const email = String(formData.get("email") || "").trim();
+                const phone = String(formData.get("phone") || "").trim();
+                const preferredLang = String(formData.get("preferredLang") || "Soomaali (SO)");
+                const selectedTrack = String(formData.get("selectedTrack") || "HTML & CSS");
+
+                if (!fullName || !email || !phone) return;
+
+                const randomDigits = Math.floor(1000 + Math.random() * 9000);
+                const record = {
+                    studentId: `AA-FREE-${randomDigits}`,
+                    fullName,
+                    email,
+                    phone,
+                    preferredLang,
+                    selectedTrack,
+                    date: new Date().toLocaleDateString()
+                };
+
+                try {
+                    localStorage.setItem("ali_academy_student_pass", JSON.stringify(record));
+                } catch (storageErr) {
+                    console.warn("Storage fallback active:", storageErr);
+                }
+
+                renderStudentPass(record);
+
+                if (source === "modal") {
+                    closeRegistrationModal();
+                }
+
+                const dict = uiLabels[currentLang];
+                showToast(dict.toast_enrolled_title, `${dict.toast_enrolled_msg} ${record.studentId}`);
+                scrollToSection("registration");
+            } catch (err) {
+                console.error("Registration error:", err);
+            }
+        }
+
+        function renderStudentPass(record) {
+            const emptyBox = document.getElementById("student-card-empty");
+            const activeBox = document.getElementById("student-card-active");
+            const navBadge = document.getElementById("nav-student-badge");
+            const navIdText = document.getElementById("nav-student-id-label");
+
+            if (!record) {
+                emptyBox?.classList.remove("hidden");
+                activeBox?.classList.add("hidden");
+                navBadge?.classList.add("hidden");
+                return;
+            }
+
+            document.getElementById("card-student-id").textContent = record.studentId;
+            document.getElementById("card-student-name").textContent = record.fullName;
+            document.getElementById("card-student-track").textContent = record.selectedTrack;
+            document.getElementById("card-student-lang").textContent = record.preferredLang;
+            document.getElementById("card-student-date").textContent = record.date;
+
+            if (navIdText) navIdText.textContent = record.studentId;
+            navBadge?.classList.remove("hidden");
+            navBadge?.classList.add("inline-flex");
+
+            emptyBox?.classList.add("hidden");
+            activeBox?.classList.remove("hidden");
+        }
+
+        function resetStudentRegistration() {
+            try {
+                localStorage.removeItem("ali_academy_student_pass");
+            } catch (err) {
+                console.warn(err);
+            }
+            renderStudentPass(null);
+            const dict = uiLabels[currentLang];
+            showToast(dict.toast_cleared_title, dict.toast_cleared_msg);
+        }
+
+        let toastTimer = null;
+        function showToast(title, message) {
+            const banner = document.getElementById("toast-banner");
+            const titleEl = document.getElementById("toast-title");
+            const msgEl = document.getElementById("toast-message");
+            if (!banner || !titleEl || !msgEl) return;
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            banner.classList.remove("hidden");
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add("hidden");
+            }, 4000);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeLessonModal();
+                closeRegistrationModal();
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            try {
+                const savedPhoto = localStorage.getItem("ali_academy_custom_photo");
+                if (savedPhoto) {
+                    applyCustomPhotoToUI(savedPhoto);
+                } else {
+                    applyCustomPhotoToUI("");
+                }
+
+                const savedProgress = localStorage.getItem("ali_academy_500_progress");
+                if (savedProgress) {
+                    const parsed = JSON.parse(savedProgress);
+                    if (Array.isArray(parsed.completedIds)) {
+                        learningProgress.completedIds = parsed.completedIds;
+                    }
+                    if (parsed.quizScores && typeof parsed.quizScores === "object") {
+                        learningProgress.quizScores = parsed.quizScores;
+                    }
+                }
+
+                const savedStudent = localStorage.getItem("ali_academy_student_pass");
+                if (savedStudent) {
+                    renderStudentPass(JSON.parse(savedStudent));
+                }
+            } catch (err) {
+                console.error("Failed to load saved state:", err);
+            }
+
+            switchLanguage("so");
+        });
+    </script>
+</body>
+</html>
