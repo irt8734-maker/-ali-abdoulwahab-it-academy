@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALI ABDOULWAHAB IT Academy — 500 Free IT & Coding Courses</title>
-  <meta name="description" content="ALI ABDOULWAHAB IT Academy: 500 koorso oo bilaash ah (HTML, CSS, JS, Python, Networking, Cybersecurity, Maintenance Informatique & Server Installation)." />
+  <title>ALI ABDOULWAHAB IT Academy — Programming, Networking & Cybersecurity</title>
+  <meta name="description" content="ALI ABDOULWAHAB IT Academy: Structured IT and coding courses with Introduction, Development, Conclusion and Quiz across Programming, Networking, Maintenance, Server Installation and Cybersecurity." />
+  <meta name="keywords" content="ALI ABDOULWAHAB IT Academy, Programming, Python, JavaScript, HTML, CSS, Networking, Switch, Router, Server Installation, Maintenance Informatique, Cybersecurity" />
+  <meta property="og:title" content="ALI ABDOULWAHAB IT Academy" />
+  <meta property="og:description" content="Structured IT & Coding courses with Introduction, Development, Conclusion & Quiz." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://irt8734-maker.github.io/-ali-abdoulwahab-it-academy/" />
   <style>
     :root {
       --bg-dark: #030508;
@@ -29,23 +34,22 @@
 
     body {
       background-color: var(--bg-dark);
-      background-image: 
+      background-image:
         radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.07) 0%, transparent 40%),
         radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.07) 0%, transparent 40%),
         linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
     }
 
-    /* Top Navbar */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(3, 5, 8, 0.92);
+      background: rgba(3, 5, 8, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
       padding: 14px 5%;
@@ -60,6 +64,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .lang-btn {
@@ -95,6 +100,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn-primary {
@@ -141,7 +147,6 @@
       font-size: 0.85rem;
     }
 
-    /* Hero Section */
     .hero {
       max-width: 1240px;
       margin: 36px auto;
@@ -178,7 +183,7 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-size: clamp(2rem, 4vw, 3.15rem);
       line-height: 1.15;
       font-weight: 900;
       margin-bottom: 18px;
@@ -195,17 +200,41 @@
       color: #cbd5e1;
       font-size: 1.05rem;
       margin-bottom: 24px;
-      max-width: 600px;
+      max-width: 620px;
     }
 
     .hero-buttons {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
-    /* Founder Card with One-Time Permanent Photo Lock */
+    .seo-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .seo-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .seo-stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--accent-green);
+    }
+
+    .seo-stat span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
     .founder-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -222,40 +251,38 @@
     }
 
     .avatar-box {
-      width: 84px;
-      height: 84px;
-      border-radius: 18px;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
       background: linear-gradient(135deg, #065f46, #0284c7);
-      border: 2px solid var(--accent-green);
+      border: 2.5px solid var(--accent-green);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 1.4rem;
-      color: #fff;
       position: relative;
       flex-shrink: 0;
       overflow: hidden;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
     }
 
     .avatar-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: none;
+      object-position: center top;
+      display: block;
     }
 
-    .free-tag {
+    .locked-tag {
       position: absolute;
-      bottom: 4px;
+      bottom: 2px;
       background: var(--accent-green);
       color: #030508;
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 5px;
-      z-index: 2;
+      padding: 1px 6px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
     }
 
     .role-tag {
@@ -270,26 +297,15 @@
     }
 
     .founder-name {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: #ffffff;
     }
 
     .founder-skills {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--accent-cyan);
       font-weight: 600;
-    }
-
-    /* One-time photo setup box (disappears permanently once locked) */
-    .one-time-photo-box {
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px dashed rgba(251, 191, 36, 0.45);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 0.82rem;
-      color: var(--accent-amber);
     }
 
     .founder-quote {
@@ -302,7 +318,6 @@
       margin-bottom: 16px;
     }
 
-    /* Terminal Preview */
     .terminal {
       background: #05080f;
       border: 1px solid #1e293b;
@@ -332,89 +347,9 @@
       color: #e2e8f0;
     }
 
-    /* Visual Lab Examples Gallery (Maintenance, Server, Switch & Router) */
-    .lab-section {
+    .section-wrap {
       max-width: 1240px;
-      margin: 20px auto 48px;
-      padding: 0 5%;
-    }
-
-    .lab-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-      margin-top: 18px;
-    }
-
-    .lab-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: 0.25s;
-    }
-
-    .lab-card:hover {
-      border-color: var(--accent-cyan);
-      transform: translateY(-3px);
-    }
-
-    .lab-visual {
-      height: 170px;
-      background: #050914;
-      border-bottom: 1px solid #1e293b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-
-    .lab-visual svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .lab-body {
-      padding: 16px;
-    }
-
-    .lab-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-
-    .lab-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .lab-desc {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .lab-cmd {
-      background: #030508;
-      border: 1px solid #1e293b;
-      padding: 7px 10px;
-      border-radius: 7px;
-      font-family: monospace;
-      font-size: 0.78rem;
-      color: var(--accent-green);
-    }
-
-    /* Courses Section */
-    .courses-section {
-      max-width: 1240px;
-      margin: 40px auto 80px;
+      margin: 36px auto 52px;
       padding: 0 5%;
     }
 
@@ -424,9 +359,86 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border-color);
+    }
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .visual-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+
+    .visual-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-3px);
+    }
+
+    .visual-box {
+      height: 175px;
+      background: #050914;
+      border-bottom: 1px solid #1e293b;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .visual-body {
+      padding: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .cat-prog { background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); }
+    .cat-net { background: rgba(167, 139, 250, 0.15); color: var(--accent-purple); }
+    .cat-sec { background: rgba(251, 113, 133, 0.15); color: var(--accent-rose); }
+    .cat-infra { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .cmd-chip {
+      background: #030508;
+      border: 1px solid #1e293b;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--accent-green);
+      overflow-x: auto;
     }
 
     .filter-bar {
@@ -507,30 +519,6 @@
       font-family: monospace;
     }
 
-    .course-cat {
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-    }
-
-    .cat-web { background: rgba(56, 189, 248, 0.15); color: var(--accent-cyan); }
-    .cat-py { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); }
-    .cat-net { background: rgba(167, 139, 250, 0.15); color: var(--accent-purple); }
-    .cat-sec { background: rgba(251, 113, 133, 0.15); color: var(--accent-rose); }
-
-    .course-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .course-summary {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
     .open-lesson-btn {
       width: 100%;
       padding: 9px;
@@ -548,7 +536,6 @@
       color: #030508;
     }
 
-    /* Pagination */
     .pagination {
       display: flex;
       justify-content: center;
@@ -557,7 +544,6 @@
       margin-top: 28px;
     }
 
-    /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -579,7 +565,7 @@
       border: 1px solid #334155;
       border-radius: 16px;
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 24px;
@@ -643,19 +629,19 @@
       color: var(--accent-green);
     }
 
-    /* Lesson Blocks */
-    .step-block {
+    .lesson-phase {
       background: #05080f;
       border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 14px;
+      border-radius: 12px;
+      padding: 14px 16px;
       margin-bottom: 14px;
     }
 
-    .step-label {
+    .phase-tag {
       font-size: 0.8rem;
       font-weight: 800;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
       margin-bottom: 6px;
       display: block;
     }
@@ -669,7 +655,7 @@
       overflow-x: auto;
       font-family: monospace;
       font-size: 0.88rem;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .quiz-option {
@@ -684,13 +670,14 @@
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
+      transition: 0.15s;
     }
 
     .quiz-option:hover {
       border-color: var(--accent-cyan);
+      background: #172033;
     }
 
-    /* Admin Table */
     table.admin-table {
       width: 100%;
       border-collapse: collapse;
@@ -729,8 +716,8 @@
       <span class="id-badge" id="headerStudentId">AA-FREE-GUEST</span>
     </div>
     <div class="nav-actions">
-      <button class="btn-admin" onclick="openAdminModal()" id="btnAdminLabel">Maamulka (Admin)</button>
-      <button class="btn-primary" onclick="openRegModal()" id="btnNavRegister">Is-Diiwaangeli (Bilaash)</button>
+      <button class="btn-admin" onclick="openAdminModal()" id="btnAdminLabel">Administration</button>
+      <button class="btn-primary" onclick="openRegModal()" id="btnNavRegister">Register (Free)</button>
     </div>
   </header>
 
@@ -739,212 +726,192 @@
     <div>
       <div class="pill">
         <span class="dot"></span>
-        <span>ALI ABDOULWAHAB IT Academy • 500 Free Courses • SO | EN | FR</span>
+        <span>ALI ABDOULWAHAB IT Academy • Structured Curriculum • SO | EN | FR</span>
       </div>
       <h1 id="heroTitle">
-        <span class="c-white">Baro</span> <span class="c-cyan">HTML/CSS, JS</span> <span class="c-purple">&amp;</span><br/>
-        <span class="c-green">Python, Networking</span> <span class="c-amber">&amp;</span><br/>
+        <span class="c-white">Master</span> <span class="c-cyan">Programming</span> <span class="c-purple">&amp;</span><br/>
+        <span class="c-green">Networking</span> <span class="c-amber">&amp;</span><br/>
         <span class="c-rose">Cybersecurity</span>
       </h1>
       <p class="hero-desc" id="heroSubtitle">
-        500 koorso oo bilaash ah, sawirro tusaale ah (<strong class="c-cyan">Maintenance Informatique</strong>, <strong class="c-green">Installation Server</strong>, <strong class="c-purple">Switch &amp; Router Configuration</strong>), iyo casharro leh <strong class="c-amber">Bilow, Tusaale &amp; Dhammaad</strong>.
+        Every lesson follows a clear 4-step academic structure: <strong class="c-green">Introduction</strong>, <strong class="c-cyan">Development</strong>, <strong class="c-purple">Conclusion</strong>, and <strong class="c-amber">Quiz</strong> — covering code, switches, routers, server installation, and IT maintenance.
       </p>
       <div class="hero-buttons">
-        <button class="btn-primary" onclick="openRegModal()" id="btnHeroRegister">Diiwaangelin Bilaash ah</button>
-        <button class="btn-secondary" onclick="document.getElementById('labGallery').scrollIntoView({behavior:'smooth'})" id="btnHeroLab">Sawirrada Lab-ka IT</button>
-        <button class="btn-secondary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" id="btnHeroBrowse">Fur 500-ka Koorso</button>
+        <button class="btn-primary" onclick="openRegModal()" id="btnHeroRegister">Enroll Free</button>
+        <button class="btn-secondary" onclick="document.getElementById('visualDiagrams').scrollIntoView({behavior:'smooth'})" id="btnHeroVisuals">Programming, Network &amp; Security Visuals</button>
+        <button class="btn-secondary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" id="btnHeroBrowse">Explore 500 Courses</button>
+      </div>
+
+      <div class="seo-summary-bar">
+        <div class="seo-stat">
+          <strong>500</strong>
+          <span id="statCourses">Structured IT &amp; Coding Lessons</span>
+        </div>
+        <div class="seo-stat">
+          <strong>4-Part</strong>
+          <span id="statFormat">Intro • Dev • Conclusion • Quiz</span>
+        </div>
+        <div class="seo-stat">
+          <strong>3 Labs</strong>
+          <span id="statLabs">Programming • Networking • Security</span>
+        </div>
       </div>
     </div>
 
-    <!-- Founder Card with One-Time Permanent Profile Photo Lock -->
+    <!-- Founder Card with Locked Logo (`logo.jpg`) -->
     <div class="founder-card">
       <div class="founder-header">
-        <div class="avatar-box" id="avatarContainer">
-          <img id="founderPhotoImg" alt="ALI ABDOULWAHAB" />
-          <span id="avatarInitials">AA</span>
-          <span class="free-tag">LOCKED</span>
+        <div class="avatar-box">
+          <img src="./logo.jpg" alt="ALI ABDOULWAHAB IT Academy Logo" onerror="this.style.display='none'; document.getElementById('fallbackAA').style.display='inline';" />
+          <span id="fallbackAA" style="display:none;font-weight:900;font-size:1.3rem;">AA</span>
+          <span class="locked-tag">LOGO</span>
         </div>
         <div>
-          <span class="role-tag" id="founderRole">Aasaasaha &amp; Maamulaha Akadeemiyada</span>
+          <span class="role-tag" id="founderRole">Founder &amp; Lead Instructor</span>
           <div class="founder-name">ALI ABDOULWAHAB</div>
-          <div class="founder-skills">Maintenance • Server • Switch/Router • Coding</div>
+          <div class="founder-skills">Programming • Networking • Cybersecurity • Server</div>
         </div>
-      </div>
-
-      <!-- One-Time Photo Lock Box (Visible ONLY until used once) -->
-      <div class="one-time-photo-box" id="oneTimePhotoBox">
-        <div style="font-weight:800;margin-bottom:4px;">🔒 Xulashada Sawirkaaga (Hal Mar Keliya):</div>
-        <div style="margin-bottom:8px;color:#cbd5e1;">Dooro sawirkaaga rasmiga ah; marka aad hal mar xirto, mar dambe lama beddeli karo.</div>
-        <input type="file" id="oneTimeFileInput" accept="image/*" style="font-size:0.78rem;color:#fff;margin-bottom:8px;" />
-        <button type="button" class="btn-primary" style="padding:5px 12px;font-size:0.8rem;" onclick="lockFounderPhotoForever()">Xaqiiji oo Xidh Sawirka (Joogto)</button>
       </div>
 
       <div class="founder-quote" id="founderQuote">
-        "Koorso kasta waxay leedahay Bilow cad, Tusaale dhab ah (Example), iyo Dhammaad lagu hubinayo fahamkaaga. Hal email hal mar oo keliya ayaa lagu diiwaangelin karaa."
+        "Quality education requires structure: start with a clear Introduction, build skills in Development, summarize in Conclusion, and test mastery with a Quiz."
       </div>
 
       <div class="terminal">
         <div class="terminal-bar">
           <div class="dots"><i></i><i></i><i></i></div>
-          <span style="color:#94a3b8;font-size:0.75rem;">it_infrastructure_lab.sh</span>
-          <span style="color:var(--accent-green);font-size:0.75rem;">ONLINE</span>
+          <span style="color:#94a3b8;font-size:0.75rem;">curriculum_structure.sh</span>
+          <span style="color:var(--accent-green);font-size:0.75rem;">VERIFIED</span>
         </div>
         <div class="terminal-body">
-          <div class="c-green">$ ali-academy --modules=maintenance,server,cisco-config</div>
-          <div style="margin-top:6px;"><span class="c-cyan">[LAB-01]</span> Maintenance Informatique &amp; Hardware</div>
-          <div><span class="c-green">[LAB-02]</span> Installation Server (Windows / Linux)</div>
-          <div><span class="c-purple">[LAB-03]</span> Switch &amp; Router Configuration (VLAN/OSPF)</div>
-          <div><span class="c-rose">[LAB-04]</span> Network Security &amp; Firewall Hardening</div>
+          <div class="c-green">$ academy --lesson-model="Intro -> Dev -> Conclusion -> Quiz"</div>
+          <div style="margin-top:6px;"><span class="c-cyan">[01]</span> Introduction: Objectives &amp; Core Concepts</div>
+          <div><span class="c-green">[02]</span> Development: Architecture, Code &amp; CLI Config</div>
+          <div><span class="c-purple">[03]</span> Conclusion: Key Takeaways &amp; Best Practices</div>
+          <div><span class="c-amber">[04]</span> Quiz: Practical Knowledge Verification</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Visual Examples Section: Maintenance, Server, Switch & Router Configurations -->
-  <section class="lab-section" id="labGallery">
+  <!-- Visual Diagrams: Programming, Networking, Cybersecurity & IT Infrastructure -->
+  <section class="section-wrap" id="visualDiagrams">
     <div class="section-top">
       <div>
         <h2 style="font-size:1.55rem;font-weight:900;">
-          <span class="c-green" id="labHeading">Sawirrada Tusaalaha &amp; Qalabka IT-ga</span>
-          <span class="c-cyan" style="font-size:0.95rem;">(Maintenance • Server • Switch &amp; Router)</span>
+          <span class="c-cyan" id="visualHeading">Programming, Networking &amp; Cybersecurity Visuals</span>
         </h2>
-        <p style="color:var(--text-muted);font-size:0.9rem;" id="labSub">Naqshado iyo tusaalooyin muuqaal ah oo ku saabsan dayactirka kombiyuutarrada, rakibidda server-ka, iyo habaynta network-ga.</p>
+        <p style="color:var(--text-muted);font-size:0.9rem;" id="visualSub">Clear architectural diagrams illustrating code logic, switch/router topologies, security defenses, and server maintenance.</p>
       </div>
     </div>
 
-    <div class="lab-grid">
-      <!-- Card 1: Maintenance Informatique -->
-      <div class="lab-card">
-        <div class="lab-visual">
-          <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="18" width="130" height="114" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-            <rect x="34" y="30" width="46" height="40" rx="4" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
-            <text x="57" y="54" fill="#10b981" font-size="11" font-family="monospace" text-anchor="middle">CPU</text>
-            <rect x="92" y="30" width="12" height="55" rx="2" fill="#fbbf24"/>
-            <rect x="112" y="30" width="12" height="55" rx="2" fill="#fbbf24"/>
-            <text x="108" y="98" fill="#fbbf24" font-size="9" font-family="monospace" text-anchor="middle">RAM</text>
-            <rect x="34" y="84" width="46" height="34" rx="4" fill="#1e293b" stroke="#a78bfa"/>
-            <text x="57" y="104" fill="#a78bfa" font-size="9" font-family="monospace" text-anchor="middle">BIOS/SSD</text>
-            <line x1="150" y1="75" x2="185" y2="75" stroke="#10b981" stroke-width="2" stroke-dasharray="4"/>
-            <rect x="185" y="30" width="115" height="90" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
-            <text x="242" y="55" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">DIAGNOSTIC OK</text>
-            <text x="242" y="75" fill="#10b981" font-size="9" font-family="monospace" text-anchor="middle">Temp: 38°C | RAM: OK</text>
-            <text x="242" y="93" fill="#38bdf8" font-size="9" font-family="monospace" text-anchor="middle">Thermal Paste: NEW</text>
+    <div class="visual-grid">
+      <!-- 1. Programming Visual -->
+      <div class="visual-card">
+        <div class="visual-box">
+          <svg viewBox="0 0 320 155" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="14" width="292" height="127" rx="10" fill="#0a101d" stroke="#38bdf8" stroke-width="1.8"/>
+            <rect x="14" y="14" width="292" height="24" rx="10" fill="#111b2e"/>
+            <circle cx="28" cy="26" r="4" fill="#fb7185"/>
+            <circle cx="41" cy="26" r="4" fill="#fbbf24"/>
+            <circle cx="54" cy="26" r="4" fill="#10b981"/>
+            <text x="165" y="29" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="middle">app.py / index.js</text>
+            <text x="26" y="56" fill="#a78bfa" font-size="9.5" font-family="monospace">def analyze_request(payload):</text>
+            <text x="38" y="73" fill="#38bdf8" font-size="9.5" font-family="monospace">if payload.get("valid"):</text>
+            <text x="52" y="90" fill="#10b981" font-size="9.5" font-family="monospace">return {"status": 200, "ok": True}</text>
+            <text x="38" y="107" fill="#fbbf24" font-size="9.5" font-family="monospace">return {"status": 400, "ok": False}</text>
+            <rect x="26" y="116" width="268" height="16" rx="4" fill="#052e23"/>
+            <text x="34" y="127" fill="#10b981" font-size="8.5" font-family="monospace">✔ Unit Tests Passed (4/4)</text>
           </svg>
         </div>
-        <div class="lab-body">
-          <span class="lab-badge cat-web">Maintenance Informatique</span>
-          <div class="lab-title">Dayactirka Hardware &amp; Software</div>
-          <div class="lab-desc">Hubinta Motherboard-ka, CPU, RAM, beddelidda thermal paste-ka, iyo baaritaanka caafimaadka SSD/HDD.</div>
-          <div class="lab-cmd">chkdsk /f /r &amp;&amp; sfc /scannow</div>
+        <div class="visual-body">
+          <span class="badge cat-prog">Programming</span>
+          <div class="card-title">Clean Code, Logic &amp; APIs</div>
+          <div class="card-desc">Structured functions, validation, and modular software design in Python, JavaScript, HTML, and CSS.</div>
+          <div class="cmd-chip">python3 main.py &amp;&amp; npm test</div>
         </div>
       </div>
 
-      <!-- Card 2: Installation Server -->
-      <div class="lab-card">
-        <div class="lab-visual">
-          <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
-            <rect x="85" y="12" width="150" height="126" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
-            <rect x="98" y="24" width="124" height="26" rx="4" fill="#1e293b" stroke="#38bdf8"/>
-            <circle cx="110" cy="37" r="4" fill="#10b981"/>
-            <circle cx="122" cy="37" r="4" fill="#10b981"/>
-            <text x="172" y="40" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">SERVER-01 (RAID)</text>
-            <rect x="98" y="58" width="124" height="26" rx="4" fill="#1e293b" stroke="#a78bfa"/>
-            <circle cx="110" cy="71" r="4" fill="#10b981"/>
-            <circle cx="122" cy="71" r="4" fill="#fbbf24"/>
-            <text x="172" y="74" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">AD / DNS / DHCP</text>
-            <rect x="98" y="92" width="124" height="26" rx="4" fill="#1e293b" stroke="#fb7185"/>
-            <circle cx="110" cy="105" r="4" fill="#10b981"/>
-            <text x="172" y="108" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">LINUX UBUNTU SRV</text>
+      <!-- 2. Networking (Switch, Router & Server) Visual -->
+      <div class="visual-card">
+        <div class="visual-box">
+          <svg viewBox="0 0 320 155" xmlns="http://www.w3.org/2000/svg">
+            <rect x="115" y="12" width="90" height="28" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
+            <text x="160" y="29" fill="#fbbf24" font-size="9.5" font-family="monospace" text-anchor="middle">ROUTER (NAT/OSPF)</text>
+            <line x1="160" y1="40" x2="160" y2="62" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="75" y="62" width="170" height="28" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.8"/>
+            <text x="160" y="79" fill="#a78bfa" font-size="9.5" font-family="monospace" text-anchor="middle">L2/L3 SWITCH (VLAN 10/20)</text>
+            <line x1="105" y1="90" x2="68" y2="112" stroke="#10b981" stroke-width="1.8"/>
+            <line x1="160" y1="90" x2="160" y2="112" stroke="#38bdf8" stroke-width="1.8"/>
+            <line x1="215" y1="90" x2="252" y2="112" stroke="#10b981" stroke-width="1.8"/>
+            <rect x="20" y="112" width="96" height="28" rx="5" fill="#111827" stroke="#10b981"/>
+            <text x="68" y="129" fill="#10b981" font-size="8.5" font-family="monospace" text-anchor="middle">PC Maintenance</text>
+            <rect x="122" y="112" width="76" height="28" rx="5" fill="#111827" stroke="#38bdf8"/>
+            <text x="160" y="129" fill="#38bdf8" font-size="8.5" font-family="monospace" text-anchor="middle">Server Rack</text>
+            <rect x="204" y="112" width="96" height="28" rx="5" fill="#111827" stroke="#10b981"/>
+            <text x="252" y="129" fill="#10b981" font-size="8.5" font-family="monospace" text-anchor="middle">Workstations</text>
           </svg>
         </div>
-        <div class="lab-body">
-          <span class="lab-badge cat-py">Installation Server</span>
-          <div class="lab-title">Rakibidda Rack Server &amp; RAID</div>
-          <div class="lab-desc">Diyaarinta Server Rack, habaynta RAID 1/5, iyo rakibidda Windows Server ama Ubuntu Server.</div>
-          <div class="lab-cmd">sudo systemctl status sshd apache2</div>
+        <div class="visual-body">
+          <span class="badge cat-net">Networking &amp; Infrastructure</span>
+          <div class="card-title">Switch, Router &amp; Server Setup</div>
+          <div class="card-desc">VLAN segmentation, static/OSPF routing, server installation, and hardware maintenance workflows.</div>
+          <div class="cmd-chip">show ip route &amp;&amp; show vlan brief</div>
         </div>
       </div>
 
-      <!-- Card 3: Switch Configuration -->
-      <div class="lab-card">
-        <div class="lab-visual">
-          <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
-            <rect x="30" y="20" width="260" height="44" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
-            <text x="160" y="37" fill="#a78bfa" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">CISCO L2/L3 SWITCH (24 PORTS)</text>
-            <rect x="45" y="45" width="14" height="10" fill="#10b981"/>
-            <rect x="65" y="45" width="14" height="10" fill="#10b981"/>
-            <rect x="85" y="45" width="14" height="10" fill="#38bdf8"/>
-            <rect x="105" y="45" width="14" height="10" fill="#38bdf8"/>
-            <rect x="235" y="45" width="16" height="10" fill="#fbbf24"/>
-            <rect x="257" y="45" width="16" height="10" fill="#fbbf24"/>
-            <line x1="72" y1="64" x2="72" y2="95" stroke="#10b981" stroke-width="2"/>
-            <line x1="245" y1="64" x2="245" y2="95" stroke="#fbbf24" stroke-width="2"/>
-            <rect x="25" y="95" width="105" height="36" rx="6" fill="#1e293b" stroke="#10b981"/>
-            <text x="77" y="117" fill="#10b981" font-size="9" font-family="monospace" text-anchor="middle">VLAN 10: IT-LAB</text>
-            <rect x="190" y="95" width="105" height="36" rx="6" fill="#1e293b" stroke="#fbbf24"/>
-            <text x="242" y="117" fill="#fbbf24" font-size="9" font-family="monospace" text-anchor="middle">TRUNK 802.1Q</text>
+      <!-- 3. Cybersecurity Visual -->
+      <div class="visual-card">
+        <div class="visual-box">
+          <svg viewBox="0 0 320 155" xmlns="http://www.w3.org/2000/svg">
+            <path d="M160 16 L210 36 V78 C210 110 186 130 160 140 C134 130 110 110 110 78 V36 Z" fill="#0d1b2a" stroke="#fb7185" stroke-width="2.2"/>
+            <text x="160" y="68" fill="#ffffff" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">ZERO TRUST</text>
+            <text x="160" y="84" fill="#10b981" font-size="9" font-family="monospace" text-anchor="middle">ACL • IDS/IPS</text>
+            <text x="160" y="99" fill="#38bdf8" font-size="8.5" font-family="monospace" text-anchor="middle">TLS 1.3 • MFA</text>
+            <rect x="18" y="42" width="76" height="66" rx="6" fill="#111827" stroke="#fbbf24"/>
+            <text x="56" y="68" fill="#fbbf24" font-size="8.5" font-family="monospace" text-anchor="middle">Threat Scan</text>
+            <text x="56" y="84" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Ports &amp; Logs</text>
+            <rect x="226" y="42" width="76" height="66" rx="6" fill="#111827" stroke="#10b981"/>
+            <text x="264" y="68" fill="#10b981" font-size="8.5" font-family="monospace" text-anchor="middle">Hardened</text>
+            <text x="264" y="84" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Encrypted</text>
           </svg>
         </div>
-        <div class="lab-body">
-          <span class="lab-badge cat-net">Switch Configuration</span>
-          <div class="lab-title">Habaynta Switch, VLANs &amp; Trunking</div>
-          <div class="lab-desc">Qaybinta VLAN 10/20, xiridda port-yada (Port Security), iyo isku xirka 802.1Q Trunk.</div>
-          <div class="lab-cmd">switchport mode trunk &amp;&amp; vlan 10</div>
-        </div>
-      </div>
-
-      <!-- Card 4: Router & Different Configurations -->
-      <div class="lab-card">
-        <div class="lab-visual">
-          <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="160" cy="48" r="28" fill="#0f172a" stroke="#fb7185" stroke-width="2.5"/>
-            <text x="160" y="52" fill="#fff" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">ROUTER</text>
-            <line x1="132" y1="48" x2="65" y2="105" stroke="#38bdf8" stroke-width="2"/>
-            <line x1="188" y1="48" x2="255" y2="105" stroke="#10b981" stroke-width="2"/>
-            <rect x="20" y="105" width="110" height="32" rx="6" fill="#1e293b" stroke="#38bdf8"/>
-            <text x="75" y="124" fill="#38bdf8" font-size="8.5" font-family="monospace" text-anchor="middle">LAN: 192.168.1.0/24</text>
-            <rect x="190" y="105" width="110" height="32" rx="6" fill="#1e293b" stroke="#10b981"/>
-            <text x="245" y="124" fill="#10b981" font-size="8.5" font-family="monospace" text-anchor="middle">WAN: NAT + OSPF</text>
-          </svg>
-        </div>
-        <div class="lab-body">
-          <span class="lab-badge cat-sec">Router &amp; Routing Config</span>
-          <div class="lab-title">Router, NAT, DHCP &amp; Static/OSPF</div>
-          <div class="lab-desc">Habaynta IP-yada LAN/WAN, isku xirka shabakadaha kala duwan (Inter-VLAN Routing), iyo NAT.</div>
-          <div class="lab-cmd">ip route 0.0.0.0 0.0.0.0 10.0.0.1</div>
+        <div class="visual-body">
+          <span class="badge cat-sec">Cybersecurity</span>
+          <div class="card-title">Defense, ACLs &amp; Hardening</div>
+          <div class="card-desc">Firewall rules, port security, SSH key protection, log auditing, and vulnerability mitigation.</div>
+          <div class="cmd-chip">ufw status verbose &amp;&amp; fail2ban-client status</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 500 Courses Catalog -->
-  <section class="courses-section" id="catalog">
+  <!-- 500 Structured Courses Catalog -->
+  <section class="section-wrap" id="catalog">
     <div class="section-top">
       <div>
         <h2 style="font-size:1.6rem;font-weight:900;">
-          <span class="c-cyan" id="catalogHeading">500-ka Koorso ee Nidaamsan</span>
-          <span class="c-amber" style="font-size:1rem;">(Bilow • Tusaale • Dhammaad)</span>
+          <span class="c-cyan" id="catalogHeading">500 Structured Courses</span>
+          <span class="c-amber" style="font-size:0.98rem;">(Introduction • Development • Conclusion • Quiz)</span>
         </h2>
-        <p style="color:var(--text-muted);font-size:0.9rem;" id="catalogSub">Dooro qayb ama raadi koorso si aad u aragto casharka oo dhammaystiran.</p>
+        <p style="color:var(--text-muted);font-size:0.9rem;" id="catalogSub">Select a track or search any topic to open a full structured lesson.</p>
       </div>
-      <input type="text" class="search-box" id="searchInput" placeholder="Raadi koorso (tusaale: Python, Router, VLAN, Server, HTML)..." oninput="resetAndRender()" />
+      <input type="text" class="search-box" id="searchInput" placeholder="Search topic (Python, Router, Switch, Server, Security, HTML)..." oninput="resetAndRender()" />
     </div>
 
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="setCategory('ALL', this)" id="catAll">Dhammaan (500)</button>
-      <button class="filter-btn" onclick="setCategory('WEB', this)">HTML / CSS / JS (125)</button>
-      <button class="filter-btn" onclick="setCategory('PY', this)">Python (125)</button>
-      <button class="filter-btn" onclick="setCategory('NET', this)">Networking &amp; Router/Switch (125)</button>
-      <button class="filter-btn" onclick="setCategory('SEC', this)">Cybersecurity &amp; Server (125)</button>
+      <button class="filter-btn active" onclick="setCategory('ALL', this)" id="catAll">All Courses (500)</button>
+      <button class="filter-btn" onclick="setCategory('PROG', this)">Programming (170)</button>
+      <button class="filter-btn" onclick="setCategory('NET', this)">Networking &amp; Hardware (170)</button>
+      <button class="filter-btn" onclick="setCategory('SEC', this)">Cybersecurity &amp; Server (160)</button>
     </div>
 
     <div class="course-grid" id="courseGrid"></div>
 
     <div class="pagination">
-      <button class="btn-secondary" onclick="changePage(-1)" id="prevBtn">← Hore</button>
-      <span id="pageIndicator" style="font-weight:700;color:var(--accent-amber);">Bogga 1 / 25</span>
-      <button class="btn-secondary" onclick="changePage(1)" id="nextBtn">Xiga →</button>
+      <button class="btn-secondary" onclick="changePage(-1)" id="prevBtn">← Prev</button>
+      <span id="pageIndicator" style="font-weight:700;color:var(--accent-amber);">Page 1 / 25</span>
+      <button class="btn-secondary" onclick="changePage(1)" id="nextBtn">Next →</button>
     </div>
   </section>
 
@@ -952,95 +919,99 @@
   <div class="modal-overlay" id="regModal">
     <div class="modal-box">
       <button class="close-modal" onclick="closeModal('regModal')">✕</button>
-      <h3 style="font-size:1.35rem;margin-bottom:6px;color:var(--accent-green);" id="regTitle">Is-Diiwaangelinta Ardayga (Bilaash)</h3>
+      <h3 style="font-size:1.35rem;margin-bottom:6px;color:var(--accent-green);" id="regTitle">Free Student Registration</h3>
       <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;" id="regNote">
-        Fiiro gaar ah: Email kasta hal mar oo keliya ayaa lagu diiwaangelin karaa nidaamkan.
+        Each email address can be registered only once in this academy.
       </p>
       <form onsubmit="handleRegistration(event)">
         <div class="form-group">
-          <label id="lblFullName">Magacaaga oo Dhammaystiran</label>
-          <input type="text" id="regName" required placeholder="Tusaale: Axmed Maxamed Cali" />
+          <label id="lblFullName">Full Name</label>
+          <input type="text" id="regName" required placeholder="e.g. Ali Abdoulwahab" />
         </div>
         <div class="form-group">
-          <label id="lblEmail">Email-kaaga (Hal mar kaliya ayaa la ogol yahay)</label>
-          <input type="email" id="regEmail" required placeholder="tusaale@gmail.com" />
+          <label id="lblEmail">Email Address (One-time registration only)</label>
+          <input type="email" id="regEmail" required placeholder="student@example.com" />
         </div>
         <div class="form-group">
-          <label id="lblTrack">Qaybta aad xiisaynayso</label>
+          <label id="lblTrack">Preferred Track</label>
           <select id="regTrack">
-            <option value="HTML/CSS & JavaScript">HTML/CSS & JavaScript</option>
-            <option value="Python Programming">Python Programming</option>
-            <option value="Computer Networking & Cisco">Computer Networking & Cisco</option>
-            <option value="Maintenance & Server Admin">Maintenance & Server Admin</option>
-            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="Programming (HTML/CSS/JS/Python)">Programming (HTML/CSS/JS/Python)</option>
+            <option value="Networking (Switch/Router/Subnetting)">Networking (Switch/Router/Subnetting)</option>
+            <option value="Cybersecurity & Server Admin">Cybersecurity &amp; Server Admin</option>
+            <option value="IT Maintenance & Hardware">IT Maintenance &amp; Hardware</option>
           </select>
         </div>
-        <button type="submit" class="btn-primary" style="width:100%;" id="btnSubmitReg">Xaqiiji Is-Diiwaangelinta</button>
+        <button type="submit" class="btn-primary" style="width:100%;" id="btnSubmitReg">Complete Registration</button>
       </form>
       <div class="alert-msg alert-error" id="regError"></div>
       <div class="alert-msg alert-success" id="regSuccess"></div>
     </div>
   </div>
 
-  <!-- Lesson Modal (Bilow, Tusaale, Dhammaad & Quiz) -->
+  <!-- Structured Lesson Modal (Introduction, Development, Conclusion & Quiz) -->
   <div class="modal-overlay" id="lessonModal">
     <div class="modal-box">
       <button class="close-modal" onclick="closeModal('lessonModal')">✕</button>
       <div id="lessonMeta" style="font-size:0.82rem;font-weight:800;color:var(--accent-amber);margin-bottom:4px;"></div>
-      <h3 id="lessonTitle" style="font-size:1.3rem;color:#fff;margin-bottom:14px;"></h3>
+      <h3 id="lessonTitle" style="font-size:1.3rem;color:#fff;margin-bottom:16px;"></h3>
 
-      <div class="step-block">
-        <span class="step-label c-green" id="lblStepStart">1. BILOWGA CASHARKA (INTRODUCTION)</span>
-        <p id="lessonStart" style="font-size:0.93rem;color:#e2e8f0;"></p>
+      <div class="lesson-phase">
+        <span class="phase-tag c-green" id="lblIntro">1. INTRODUCTION</span>
+        <p id="lessonIntro" style="font-size:0.93rem;color:#e2e8f0;"></p>
       </div>
 
-      <div class="step-block">
-        <span class="step-label c-cyan" id="lblStepExample">2. TUSAALE DHAB AH (CODE / CLI EXAMPLE)</span>
+      <div class="lesson-phase">
+        <span class="phase-tag c-cyan" id="lblDev">2. DEVELOPMENT (IMPLEMENTATION &amp; EXAMPLE)</span>
+        <p id="lessonDev" style="font-size:0.92rem;color:#cbd5e1;"></p>
         <pre class="code-example" id="lessonExample"></pre>
       </div>
 
-      <div class="step-block">
-        <span class="step-label c-purple" id="lblStepEnd">3. DHAMMAADKA &amp; MINI-QUIZ</span>
-        <p id="lessonEnd" style="font-size:0.93rem;color:#e2e8f0;margin-bottom:10px;"></p>
-        <div style="font-weight:700;color:var(--accent-amber);font-size:0.92rem;" id="lessonQuestion"></div>
+      <div class="lesson-phase">
+        <span class="phase-tag c-purple" id="lblConc">3. CONCLUSION</span>
+        <p id="lessonConc" style="font-size:0.93rem;color:#e2e8f0;"></p>
+      </div>
+
+      <div class="lesson-phase" style="border-color:rgba(251,191,36,0.35);">
+        <span class="phase-tag c-amber" id="lblQuiz">4. QUIZ</span>
+        <div style="font-weight:700;color:#ffffff;font-size:0.95rem;" id="lessonQuestion"></div>
         <div id="lessonOptions"></div>
-        <div id="quizFeedback" style="margin-top:10px;font-weight:800;font-size:0.9rem;"></div>
+        <div id="quizFeedback" style="margin-top:10px;font-weight:800;font-size:0.92rem;"></div>
       </div>
     </div>
   </div>
 
-  <!-- Admin Management Modal -->
+  <!-- Admin Modal -->
   <div class="modal-overlay" id="adminModal">
     <div class="modal-box" style="max-width:740px;">
       <button class="close-modal" onclick="closeModal('adminModal')">✕</button>
-      <h3 style="color:var(--accent-amber);margin-bottom:6px;">Maamulka Akadeemiyada — ALI ABDOULWAHAB</h3>
+      <h3 style="color:var(--accent-amber);margin-bottom:6px;">Academy Administration — ALI ABDOULWAHAB</h3>
       <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;">
-        Halkan waxaad ka maamulaysaa ardayda is-diiwaangelisay. Email kasta oo halkan ku jira mar dambe dib isuguma diiwaangelin karo.
+        View and manage registered students. Duplicate emails are automatically blocked.
       </p>
 
       <div id="adminLoginBox">
         <div class="form-group">
-          <label>Geli Furaha Maamulka (Admin PIN — Default: 2026)</label>
-          <input type="password" id="adminPinInput" placeholder="Geli PIN-ka (2026)" />
+          <label>Admin PIN (Default: 2026)</label>
+          <input type="password" id="adminPinInput" placeholder="Enter PIN (2026)" />
         </div>
-        <button class="btn-primary" onclick="unlockAdmin()">Fur Qaybta Maamulka</button>
-        <div class="alert-msg alert-error" id="adminPinError">PIN-ku waa khalad! Isku day mar kale.</div>
+        <button class="btn-primary" onclick="unlockAdmin()">Unlock Admin Panel</button>
+        <div class="alert-msg alert-error" id="adminPinError">Invalid PIN. Please try again.</div>
       </div>
 
       <div id="adminDashboard" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-          <strong style="color:var(--accent-green);">Wadarta Ardayda Diiwaangashan: <span id="totalStudentsCount">0</span></strong>
-          <button class="btn-secondary" onclick="exportStudentsCSV()">Dhoofi Liiska (CSV)</button>
+          <strong style="color:var(--accent-green);">Total Registered Students: <span id="totalStudentsCount">0</span></strong>
+          <button class="btn-secondary" onclick="exportStudentsCSV()">Export CSV</button>
         </div>
         <div style="overflow-x:auto;">
           <table class="admin-table">
             <thead>
               <tr>
                 <th>Student ID</th>
-                <th>Magaca</th>
-                <th>Email (Locked)</th>
-                <th>Qaybta</th>
-                <th>Tirtir</th>
+                <th>Name</th>
+                <th>Email (Unique)</th>
+                <th>Track</th>
+                <th>Remove</th>
               </tr>
             </thead>
             <tbody id="studentsTableBody"></tbody>
@@ -1051,241 +1022,258 @@
   </div>
 
   <footer>
-    © 2026 <strong class="c-white">ALI ABDOULWAHAB IT Academy</strong> — Managed &amp; Owned by <span class="c-green">Ali Abdoulwahab</span>. All 500 Courses Free.
+    © 2026 <strong class="c-white">ALI ABDOULWAHAB IT Academy</strong> — Founded &amp; Managed by <span class="c-green">Ali Abdoulwahab</span>. Structured Free IT &amp; Coding Education.
   </footer>
 
+  <!-- JSON-LD Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "ALI ABDOULWAHAB IT Academy",
+    "founder": {
+      "@type": "Person",
+      "name": "Ali Abdoulwahab"
+    },
+    "url": "https://irt8734-maker.github.io/-ali-abdoulwahab-it-academy/",
+    "description": "Structured IT and programming academy offering 500 lessons with Introduction, Development, Conclusion, and Quiz in Programming, Networking, and Cybersecurity."
+  }
+  </script>
+
   <script>
-    // One-Time Permanent Profile Photo Lock
-    function initLockedFounderPhoto() {
-      const savedPhoto = localStorage.getItem('aa_founder_locked_photo');
-      if (savedPhoto) {
-        const img = document.getElementById('founderPhotoImg');
-        img.src = savedPhoto;
-        img.style.display = 'block';
-        document.getElementById('avatarInitials').style.display = 'none';
-        const setupBox = document.getElementById('oneTimePhotoBox');
-        if (setupBox) setupBox.remove();
-      }
-    }
-
-    function lockFounderPhotoForever() {
-      if (localStorage.getItem('aa_founder_locked_photo')) return;
-      const input = document.getElementById('oneTimeFileInput');
-      if (!input || !input.files || !input.files[0]) {
-        alert('Fadlan marka hore dooro sawirkaaga!');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          localStorage.setItem('aa_founder_locked_photo', e.target.result);
-          initLockedFounderPhoto();
-          alert('Sawirkaaga si joogto ah ayaa loo xidhay! Mar dambe lama beddeli karo.');
-        } catch (err) {
-          alert('Sawirku aad buu u weyn yahay; fadlan dooro sawir ka yar 1MB.');
-        }
-      };
-      reader.readAsDataURL(input.files[0]);
-    }
-
-    // Language Translations
     const i18n = {
       SO: {
         navReg: "Is-Diiwaangeli (Bilaash)",
         adminBtn: "Maamulka (Admin)",
-        heroSub: '500 koorso oo bilaash ah, sawirro tusaale ah (<strong class="c-cyan">Maintenance Informatique</strong>, <strong class="c-green">Installation Server</strong>, <strong class="c-purple">Switch &amp; Router Configuration</strong>), iyo casharro leh <strong class="c-amber">Bilow, Tusaale &amp; Dhammaad</strong>.',
+        heroSub: 'Cashar kasta wuxuu leeyahay qaab akadeemiyadeed oo 4 qaybood ah: <strong class="c-green">Introduction</strong>, <strong class="c-cyan">Development</strong>, <strong class="c-purple">Conclusion</strong>, iyo <strong class="c-amber">Quiz</strong> — isagoo koobaya Programming, Networking, Server Installation, iyo Cybersecurity.',
         heroReg: "Diiwaangelin Bilaash ah",
-        heroLab: "Sawirrada Lab-ka IT",
+        heroVisuals: "Sawirrada Programming, Network & Security",
         heroBrowse: "Fur 500-ka Koorso",
-        role: "Aasaasaha & Maamulaha Akadeemiyada",
-        quote: '"Koorso kasta waxay leedahay Bilow cad, Tusaale dhab ah (Example), iyo Dhammaad lagu hubinayo fahamkaaga. Hal email hal mar oo keliya ayaa lagu diiwaangelin karaa."',
-        labHead: "Sawirrada Tusaalaha & Qalabka IT-ga",
-        labSub: "Naqshado iyo tusaalooyin muuqaal ah oo ku saabsan dayactirka kombiyuutarrada, rakibidda server-ka, iyo habaynta network-ga.",
+        statCourses: "Casharro IT & Coding oo Nidaamsan",
+        statFormat: "Intro • Dev • Conclusion • Quiz",
+        statLabs: "Programming • Networking • Security",
+        role: "Aasaasaha & Macallinka Sare",
+        quote: '"Waxbarashada tayada leh waxay u baahan tahay nidaam cad: ku bilow Introduction, ku xooji fahamka Development, ku soo koob Conclusion, kuna hubi Quiz."',
+        visHead: "Sawirrada Programming, Networking & Cybersecurity",
+        visSub: "Naqshado cad oo muujinaya koodhka, isku xirka Switch/Router/Server, iyo difaaca Cybersecurity.",
         catHead: "500-ka Koorso ee Nidaamsan",
-        catSub: "Dooro qayb ama raadi koorso si aad u aragto casharka oo dhammaystiran.",
+        catSub: "Dooro qayb ama raadi koorso si aad u furto cashar leh 4-ta qaybood.",
         catAll: "Dhammaan (500)",
-        openBtn: "Fur Casharka (Bilow • Tusaale • Dhammaad)",
+        openBtn: "Fur Casharka (Intro • Dev • Conclusion • Quiz)",
         prev: "← Hore",
         next: "Xiga →",
         regTitle: "Is-Diiwaangelinta Ardayga (Bilaash)",
-        regNote: "Fiiro gaar ah: Email kasta hal mar oo keliya ayaa lagu diiwaangelin karaa nidaamkan.",
+        regNote: "Email kasta hal mar oo keliya ayaa lagu diiwaangelin karaa nidaamkan.",
         lblName: "Magacaaga oo Dhammaystiran",
-        lblEmail: "Email-kaaga (Hal mar kaliya ayaa la ogol yahay)",
-        lblTrack: "Qaybta aad xiisaynayso",
+        lblEmail: "Email-kaaga (Hal mar kaliya)",
+        lblTrack: "Qaybta aad dooratay",
         btnSubmit: "Xaqiiji Is-Diiwaangelinta",
-        errDuplicate: "DIGNIIN: Email-kan hore ayaa loogu diiwaangeliyay akadeemiyada! Mar labaad laguma diiwaangelin karo.",
-        okReg: "Hambalyo! Waad is-diiwaangelisay. Aqoonsigaaga cusub waa: ",
-        stepStart: "1. BILOWGA CASHARKA (INTRODUCTION)",
-        stepExample: "2. TUSAALE DHAB AH (CODE / CLI EXAMPLE)",
-        stepEnd: "3. DHAMMAADKA & MINI-QUIZ",
+        errDuplicate: "Email-kan hore ayaa loo diiwaangeliyay! Hal email hal mar oo keliya ayaa la ogol yahay.",
+        okReg: "Waad is-diiwaangelisay! Aqoonsigaaga cusub waa: ",
+        lblIntro: "1. INTRODUCTION (HORDHAC)",
+        lblDev: "2. DEVELOPMENT (HORUMARIN & TUSAALE)",
+        lblConc: "3. CONCLUSION (GABAGABO)",
+        lblQuiz: "4. QUIZ (IMTIXAAN GAABAN)",
         quizRight: "✔ Sax! Jawaabtaadu waa sax.",
-        quizWrong: "✖ Khalad! Isku day jawaabta kale."
+        quizWrong: "✖ Khalad! Isku day mar kale."
       },
       EN: {
         navReg: "Register (Free)",
-        adminBtn: "Admin Panel",
-        heroSub: '500 free structured courses, visual IT diagrams (<strong class="c-cyan">IT Maintenance</strong>, <strong class="c-green">Server Installation</strong>, <strong class="c-purple">Switch &amp; Router Config</strong>), with <strong class="c-amber">Start, Example &amp; End</strong>.',
-        heroReg: "Free Registration",
-        heroLab: "IT Lab Visuals",
-        heroBrowse: "Browse 500 Courses",
-        role: "Founder & Academy Administrator",
-        quote: '"Every course includes a clear Start, a practical Example, and a Conclusion with a quiz. Each email address can only register once."',
-        labHead: "Visual IT Infrastructure & Lab Examples",
-        labSub: "Visual diagrams and CLI examples for hardware maintenance, server installation, and switch/router configuration.",
+        adminBtn: "Administration",
+        heroSub: 'Every lesson follows a clear 4-step academic structure: <strong class="c-green">Introduction</strong>, <strong class="c-cyan">Development</strong>, <strong class="c-purple">Conclusion</strong>, and <strong class="c-amber">Quiz</strong> — covering code, switches, routers, server installation, and IT maintenance.',
+        heroReg: "Enroll Free",
+        heroVisuals: "Programming, Network & Security Visuals",
+        heroBrowse: "Explore 500 Courses",
+        statCourses: "Structured IT & Coding Lessons",
+        statFormat: "Intro • Dev • Conclusion • Quiz",
+        statLabs: "Programming • Networking • Security",
+        role: "Founder & Lead Instructor",
+        quote: '"Quality education requires structure: start with a clear Introduction, build skills in Development, summarize in Conclusion, and test mastery with a Quiz."',
+        visHead: "Programming, Networking & Cybersecurity Visuals",
+        visSub: "Clear architectural diagrams illustrating code logic, switch/router topologies, security defenses, and server maintenance.",
         catHead: "500 Structured Courses",
-        catSub: "Filter by track or search any topic to open the complete lesson.",
+        catSub: "Select a track or search any topic to open a full structured lesson.",
         catAll: "All Courses (500)",
-        openBtn: "Open Lesson (Start • Example • End)",
+        openBtn: "Open Lesson (Intro • Dev • Conclusion • Quiz)",
         prev: "← Prev",
         next: "Next →",
         regTitle: "Free Student Registration",
-        regNote: "Note: Each email address can only be registered once in this system.",
+        regNote: "Each email address can be registered only once in this academy.",
         lblName: "Full Name",
         lblEmail: "Email Address (One-time registration only)",
         lblTrack: "Preferred Track",
         btnSubmit: "Complete Registration",
-        errDuplicate: "ERROR: This email is already registered! You cannot register twice with the same email.",
-        okReg: "Success! You are registered. Your Student ID is: ",
-        stepStart: "1. COURSE START (INTRODUCTION)",
-        stepExample: "2. PRACTICAL EXAMPLE (CODE / CLI)",
-        stepEnd: "3. CONCLUSION & MINI-QUIZ",
+        errDuplicate: "This email is already registered! Each email can only be used once.",
+        okReg: "Registration complete! Your Student ID is: ",
+        lblIntro: "1. INTRODUCTION",
+        lblDev: "2. DEVELOPMENT (IMPLEMENTATION & EXAMPLE)",
+        lblConc: "3. CONCLUSION",
+        lblQuiz: "4. QUIZ",
         quizRight: "✔ Correct! Well done.",
         quizWrong: "✖ Incorrect! Try again."
       },
       FR: {
         navReg: "S'inscrire (Gratuit)",
         adminBtn: "Administration",
-        heroSub: '500 cours gratuits structurés, schémas visuels (<strong class="c-cyan">Maintenance Informatique</strong>, <strong class="c-green">Installation Serveur</strong>, <strong class="c-purple">Configuration Switch &amp; Routeur</strong>), avec <strong class="c-amber">Début, Exemple &amp; Fin</strong>.',
+        heroSub: 'Chaque leçon suit une structure académique claire en 4 étapes : <strong class="c-green">Introduction</strong>, <strong class="c-cyan">Development</strong>, <strong class="c-purple">Conclusion</strong> et <strong class="c-amber">Quiz</strong> — couvrant le code, les switches, les routeurs, l\'installation serveur et la maintenance.',
         heroReg: "Inscription Gratuite",
-        heroLab: "Schémas Lab IT",
+        heroVisuals: "Schémas Programmation, Réseau & Sécurité",
         heroBrowse: "Voir les 500 Cours",
-        role: "Fondateur & Administrateur de l'Académie",
-        quote: '"Chaque cours comprend un Début clair, un Exemple concret et une Fin avec quiz. Chaque adresse e-mail ne peut être inscrite qu\'une seule fois."',
-        labHead: "Exemples Visuels : Maintenance, Serveur, Switch & Routeur",
-        labSub: "Schémas pratiques et commandes CLI pour la maintenance informatique, l'installation de serveurs et la configuration réseau.",
+        statCourses: "Leçons IT & Code Structurées",
+        statFormat: "Intro • Dév • Conclusion • Quiz",
+        statLabs: "Programmation • Réseau • Sécurité",
+        role: "Fondateur & Formateur Principal",
+        quote: '"Une formation de qualité repose sur la structure : commencer par une Introduction claire, développer la pratique, synthétiser en Conclusion et valider par un Quiz."',
+        visHead: "Schémas Programmation, Réseau & Cybersécurité",
+        visSub: "Diagrammes clairs illustrant la logique du code, les topologies switch/routeur, la sécurité et la maintenance.",
         catHead: "500 Cours Structurés",
-        catSub: "Filtrez par domaine ou recherchez un sujet pour ouvrir la leçon complète.",
+        catSub: "Choisissez un parcours ou recherchez un thème pour ouvrir la leçon complète.",
         catAll: "Tous les cours (500)",
-        openBtn: "Ouvrir le Cours (Début • Exemple • Fin)",
+        openBtn: "Ouvrir la Leçon (Intro • Dév • Conclusion • Quiz)",
         prev: "← Précédent",
         next: "Suivant →",
         regTitle: "Inscription Étudiant (Gratuit)",
-        regNote: "Remarque : Chaque adresse e-mail ne peut être utilisée qu'une seule fois.",
+        regNote: "Chaque adresse e-mail ne peut être inscrite qu'une seule fois.",
         lblName: "Nom Complet",
         lblEmail: "Adresse E-mail (Inscription unique)",
-        lblTrack: "Domaine choisi",
+        lblTrack: "Parcours souhaité",
         btnSubmit: "Valider l'inscription",
-        errDuplicate: "ERREUR : Cet e-mail est déjà inscrit ! Impossible de s'inscrire deux fois avec le même e-mail.",
-        okReg: "Félicitations ! Inscription réussie. Votre ID Étudiant est : ",
-        stepStart: "1. DÉBUT DU COURS (INTRODUCTION)",
-        stepExample: "2. EXEMPLE CONCRET (CODE / CLI)",
-        stepEnd: "3. FIN DU COURS & MINI-QUIZ",
-        quizRight: "✔ Correct ! Bonne réponse.",
-        quizWrong: "✖ Incorrect ! Réessayez."
+        errDuplicate: "Cet e-mail est déjà inscrit ! Une seule inscription est autorisée par e-mail.",
+        okReg: "Inscription réussie ! Votre ID Étudiant est : ",
+        lblIntro: "1. INTRODUCTION",
+        lblDev: "2. DEVELOPMENT (MISE EN PRATIQUE & EXEMPLE)",
+        lblConc: "3. CONCLUSION",
+        lblQuiz: "4. QUIZ",
+        quizRight: "✔ Correct ! Bien joué.",
+        quizWrong: "✖ Incorrect ! Essayez encore."
       }
     };
+
+    const curriculumSeed = [
+      {
+        cat: "PROG",
+        badgeClass: "cat-prog",
+        catLabel: "Programming",
+        title: "Python Functions, Input Validation & Clean Logic",
+        intro: "Understand how modular functions separate responsibilities, improve readability, and prevent runtime errors.",
+        dev: "Define clean functions with clear inputs and explicit return values before connecting them to larger applications.",
+        code: "def validate_port(port):\n    if isinstance(port, int) and 1 <= port <= 65535:\n        return True\n    return False\n\nprint(validate_port(443))  # True",
+        conc: "Modular functions make code easier to test, maintain, and scale across real software projects.",
+        question: "What is the valid TCP/UDP port range?",
+        options: ["1 to 65535", "0 to 255", "100 to 1000"],
+        answer: 0
+      },
+      {
+        cat: "PROG",
+        badgeClass: "cat-prog",
+        catLabel: "Programming",
+        title: "HTML5 Semantics, CSS Layout & JavaScript DOM",
+        intro: "Learn how structured HTML markup, responsive CSS, and interactive JavaScript work together in modern web apps.",
+        dev: "Use semantic elements for accessibility and SEO, then bind clean event listeners in JavaScript.",
+        code: "const statusEl = document.querySelector('#status');\nstatusEl.textContent = 'System Ready';\nstatusEl.style.color = '#10b981';",
+        conc: "Combining semantic HTML, clean CSS, and structured JS produces fast, maintainable interfaces.",
+        question: "Which DOM method selects the first element matching a CSS selector?",
+        options: ["document.querySelector()", "document.createElement()", "window.open()"],
+        answer: 0
+      },
+      {
+        cat: "NET",
+        badgeClass: "cat-net",
+        catLabel: "Networking & Hardware",
+        title: "Switch VLANs, Trunking & Port Security",
+        intro: "Segment broadcast domains with VLANs to improve network performance, organization, and isolation.",
+        dev: "Configure access ports for end devices, 802.1Q trunk links between switches, and port security on edge ports.",
+        code: "Switch(config)# vlan 20\nSwitch(config-vlan)# name LAB_NETWORK\nSwitch(config)# interface fa0/5\nSwitch(config-if)# switchport mode access\nSwitch(config-if)# switchport access vlan 20",
+        conc: "Proper VLAN design and trunking keep multi-department networks organized and predictable.",
+        question: "Which command places an access interface into VLAN 20?",
+        options: ["switchport access vlan 20", "ip address vlan 20", "shutdown vlan 20"],
+        answer: 0
+      },
+      {
+        cat: "NET",
+        badgeClass: "cat-net",
+        catLabel: "Networking & Hardware",
+        title: "Router Configuration, Static/OSPF Routing & Maintenance",
+        intro: "Connect separate subnets and verify hardware/network health across routers, switches, and workstations.",
+        dev: "Assign interface IPs, verify routing tables, and run routine maintenance checks on hardware and OS services.",
+        code: "Router(config)# interface gig0/0\nRouter(config-if)# ip address 192.168.1.1 255.255.255.0\nRouter(config-if)# no shutdown\nRouter# show ip route",
+        conc: "Verifying interface states and routing tables prevents connectivity bottlenecks and outages.",
+        question: "Which command shows the active routing table on a router?",
+        options: ["show ip route", "show mac-address-table", "clear arp-cache"],
+        answer: 0
+      },
+      {
+        cat: "SEC",
+        badgeClass: "cat-sec",
+        catLabel: "Cybersecurity & Server",
+        title: "Server Hardening, Firewall Rules & Access Control",
+        intro: "Protect servers and network perimeters by minimizing exposed services and enforcing least privilege.",
+        dev: "Enable host firewall rules, disable unused services, and monitor authentication logs regularly.",
+        code: "sudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow 22/tcp\nsudo ufw enable",
+        conc: "Defense-in-depth and least privilege significantly reduce the attack surface of servers and networks.",
+        question: "What does the principle of least privilege mean?",
+        options: ["Grant only the minimum access required for a task", "Give all users administrator rights", "Disable all passwords"],
+        answer: 0
+      }
+    ];
+
+    const courses = [];
+    for (let i = 1; i <= 500; i++) {
+      const seed = curriculumSeed[(i - 1) % curriculumSeed.length];
+      const mod = Math.floor((i - 1) / curriculumSeed.length) + 1;
+      courses.push({
+        id: i,
+        code: `CRS-${String(i).padStart(3, '0')}`,
+        cat: seed.cat,
+        badgeClass: seed.badgeClass,
+        catLabel: seed.catLabel,
+        title: `${seed.title} — Part ${mod}`,
+        intro: `${seed.intro} (Lesson #${i}, Part ${mod})`,
+        dev: seed.dev,
+        codeSample: seed.code,
+        conc: seed.conc,
+        question: seed.question,
+        options: seed.options,
+        answer: seed.answer
+      });
+    }
 
     let currentLang = 'SO';
     let currentCat = 'ALL';
     let currentPage = 1;
     const perPage = 20;
 
-    // Structured 500 Courses Generator
-    const webTopics = [
-      ["HTML5 Document Structure & Semantic Tags", "<!DOCTYPE html>\n<html>\n  <head><title>Ali Academy</title></head>\n  <body><h1>Kusoo dhawaaw</h1></body>\n</html>", "Which tag wraps the visible content of a webpage?", ["<body>", "<meta>", "<link>"], 0],
-      ["CSS Flexbox & Grid Responsive Layouts", ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}", "Which CSS property activates a grid layout?", ["display: grid;", "float: left;", "position: fixed;"], 0],
-      ["JavaScript Variables, DOM & Events", "const btn = document.querySelector('#start');\nbtn.addEventListener('click', () => alert('Ready!'));", "Which method attaches a click handler in JS?", ["addEventListener()", "appendChild()", "parseInt()"], 0],
-      ["HTML Forms, Validation & Input Types", "<form>\n  <input type='email' required placeholder='Email' />\n  <button type='submit'>Send</button>\n</form>", "Which attribute forces an input field to be filled?", ["required", "hidden", "disabled"], 0],
-      ["JavaScript LocalStorage & JSON Data", "localStorage.setItem('user', JSON.stringify({id: 1}));\nconst data = JSON.parse(localStorage.getItem('user'));", "Which method saves data into browser localStorage?", ["setItem()", "fetch()", "push()"], 0]
-    ];
-
-    const pyTopics = [
-      ["Python Variables, Data Types & F-Strings", "academy = 'ALI ABDOULWAHAB IT'\ncourses = 500\nprint(f'{academy} offers {courses} free courses!')", "Which function displays output in Python?", ["print()", "echo()", "console.log()"], 0],
-      ["Python Conditional Logic (if / elif / else)", "score = 88\nif score >= 80:\n    print('Grade: A')\nelse:\n    print('Keep practicing')", "Which keyword checks an alternative condition in Python?", ["elif", "elseif", "switch"], 0],
-      ["Python Loops (for & while) & Lists", "skills = ['HTML', 'Python', 'Networking', 'Security']\nfor s in skills:\n    print('Learning:', s)", "Which loop iterates directly over items in a Python list?", ["for", "repeat", "do-while"], 0],
-      ["Python Functions & Return Values", "def calculate_subnet(hosts):\n    return hosts - 2\n\nprint(calculate_subnet(256))", "Which keyword defines a function in Python?", ["def", "func", "function"], 0],
-      ["Python File Handling & Automation", "with open('students.txt', 'w') as f:\n    f.write('AA-FREE-1001\\n')", "Which mode opens a file for writing in Python?", ["'w'", "'r'", "'x'"], 0]
-    ];
-
-    const netTopics = [
-      ["Switch Configuration: VLANs, Access & Trunk Ports", "Switch(config)# vlan 10\nSwitch(config-vlan)# name IT_ACADEMY\nSwitch(config)# interface range fa0/1 - 12\nSwitch(config-if-range)# switchport mode access\nSwitch(config-if-range)# switchport access vlan 10", "Which command assigns an interface to VLAN 10 on a Cisco switch?", ["switchport access vlan 10", "ip route 10", "vlan trunk 10"], 0],
-      ["Router Configuration: Interfaces, Static Routing & OSPF", "Router(config)# interface gig0/0\nRouter(config-if)# ip address 192.168.10.1 255.255.255.0\nRouter(config-if)# no shutdown\nRouter(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.1", "Which command enables a disabled router interface?", ["no shutdown", "enable port", "ip active"], 0],
-      ["Inter-VLAN Routing (Router-on-a-Stick) & DHCP", "Router(config)# interface gig0/0.10\nRouter(config-subif)# encapsulation dot1Q 10\nRouter(config-subif)# ip address 192.168.10.1 255.255.255.0", "Which encapsulation standard tags VLAN traffic on a router subinterface?", ["dot1Q (802.1Q)", "PPP", "ARP"], 0],
-      ["IPv4 Addressing & Subnetting (/24, /26, /30)", "Network: 192.168.10.0/24\nMask: 255.255.255.0\nFirst Host: 192.168.10.1 | Broadcast: 192.168.10.255", "How many usable host IPs exist in a /24 subnet?", ["254", "256", "128"], 0],
-      ["Network Diagnostics: ping, tracert, show ip route", "Router# show ip interface brief\nRouter# show running-config\nC:\> tracert 8.8.8.8", "Which Cisco command displays a quick summary of all interface IPs and statuses?", ["show ip interface brief", "show version", "ping all"], 0]
-    ];
-
-    const secTopics = [
-      ["Maintenance Informatique: Hardware & OS Diagnostics", "# Windows System File & Disk Repair\nsfc /scannow\nchkdsk C: /f /r\n# Check RAM & CPU temperatures in BIOS/UEFI", "Which Windows command scans and repairs corrupted system files?", ["sfc /scannow", "ipconfig /all", "format C:"], 0],
-      ["Installation Server: Ubuntu & Windows Server Setup", "# Linux Server Static IP & SSH Hardening\nsudo apt update && sudo apt install openssh-server ufw -y\nsudo ufw allow 22/tcp && sudo ufw enable", "Which command enables the UFW firewall on Ubuntu Server?", ["sudo ufw enable", "sudo firewall start", "chmod 777"], 0],
-      ["Switch Port Security & MAC Address Filtering", "Switch(config-if)# switchport port-security\nSwitch(config-if)# switchport port-security maximum 2\nSwitch(config-if)# switchport port-security violation shutdown", "Which violation mode shuts down a switch port when an unauthorized MAC connects?", ["shutdown", "protect", "ignore"], 0],
-      ["Firewalls, NAT Overload (PAT) & ACL Rules", "Router(config)# access-list 1 permit 192.168.10.0 0.0.0.255\nRouter(config)# ip nat inside source list 1 interface gig0/1 overload", "What does NAT Overload (PAT) allow internal LAN hosts to do?", ["Share one public IP to access the Internet", "Bypass firewalls", "Disable DHCP"], 0],
-      ["Cryptography: Hashing, TLS & SSH Key Authentication", "ssh-keygen -t ed25519 -C 'ali-admin'\nchmod 600 ~/.ssh/authorized_keys", "Which file permission restricts SSH authorized_keys to the owner only?", ["chmod 600", "chmod 777", "chmod 444"], 0]
-    ];
-
-    const allCourses = [];
-    for (let i = 1; i <= 500; i++) {
-      let cat, badgeClass, catLabel, pool;
-      if (i <= 125) {
-        cat = 'WEB'; badgeClass = 'cat-web'; catLabel = 'HTML/CSS/JS'; pool = webTopics;
-      } else if (i <= 250) {
-        cat = 'PY'; badgeClass = 'cat-py'; catLabel = 'Python'; pool = pyTopics;
-      } else if (i <= 375) {
-        cat = 'NET'; badgeClass = 'cat-net'; catLabel = 'Switch & Router'; pool = netTopics;
-      } else {
-        cat = 'SEC'; badgeClass = 'cat-sec'; catLabel = 'Maintenance & Server'; pool = secTopics;
-      }
-      const idx = (i - 1) % pool.length;
-      const levelNum = Math.floor((i - 1) / pool.length) + 1;
-      const item = pool[idx];
-      allCourses.push({
-        id: i,
-        code: `CRS-${String(i).padStart(3, '0')}`,
-        cat,
-        badgeClass,
-        catLabel,
-        title: `${item[0]} — Module ${levelNum}`,
-        start: `Bilow (Start): Casharkan #${i} wuxuu ku barayaa aasaaska iyo sida loo hirgeliyo ${item[0]} tallaabo-tallaabo (Module ${levelNum}).`,
-        example: item[1],
-        end: `Dhammaad (End): Waad dhammaysay tusaalaha casharka #${i}. Hadda ka jawaab su'aasha hoose si aad u xaqiijiso fahamkaaga.`,
-        question: item[2],
-        options: item[3],
-        answer: item[4]
-      });
-    }
-
-    function getFilteredCourses() {
+    function getFiltered() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      return allCourses.filter(c => {
-        const matchCat = currentCat === 'ALL' || c.cat === currentCat;
-        const matchQ = !q || c.title.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.catLabel.toLowerCase().includes(q);
-        return matchCat && matchQ;
+      return courses.filter(c => {
+        const okCat = currentCat === 'ALL' || c.cat === currentCat;
+        const okQ = !q || c.title.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.catLabel.toLowerCase().includes(q);
+        return okCat && okQ;
       });
     }
 
     function renderCourses() {
-      const list = getFilteredCourses();
+      const list = getFiltered();
       const totalPages = Math.max(1, Math.ceil(list.length / perPage));
       if (currentPage > totalPages) currentPage = totalPages;
       const start = (currentPage - 1) * perPage;
       const slice = list.slice(start, start + perPage);
 
-      const grid = document.getElementById('courseGrid');
-      grid.innerHTML = slice.map(c => `
+      document.getElementById('courseGrid').innerHTML = slice.map(c => `
         <div class="course-card">
           <div>
             <div class="course-meta">
               <span class="course-num">${c.code}</span>
-              <span class="course-cat ${c.badgeClass}">${c.catLabel}</span>
+              <span class="badge ${c.badgeClass}">${c.catLabel}</span>
             </div>
-            <div class="course-title">${c.title}</div>
-            <div class="course-summary">${c.start}</div>
+            <div class="card-title">${c.title}</div>
+            <div class="card-desc">${c.intro}</div>
           </div>
           <button class="open-lesson-btn" onclick="openLesson(${c.id})">${i18n[currentLang].openBtn}</button>
         </div>
       `).join('');
 
-      document.getElementById('pageIndicator').textContent = `${currentLang === 'FR' ? 'Page' : currentLang === 'EN' ? 'Page' : 'Bogga'} ${currentPage} / ${totalPages}`;
+      document.getElementById('pageIndicator').textContent = `Page ${currentPage} / ${totalPages}`;
       document.getElementById('prevBtn').disabled = currentPage <= 1;
       document.getElementById('nextBtn').disabled = currentPage >= totalPages;
     }
@@ -1309,20 +1297,19 @@
       document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Lesson Modal
     function openLesson(id) {
-      const c = allCourses.find(x => x.id === id);
+      const c = courses.find(x => x.id === id);
       if (!c) return;
       document.getElementById('lessonMeta').textContent = `${c.code} • ${c.catLabel}`;
       document.getElementById('lessonTitle').textContent = c.title;
-      document.getElementById('lessonStart').textContent = c.start;
-      document.getElementById('lessonExample').textContent = c.example;
-      document.getElementById('lessonEnd').textContent = c.end;
-      document.getElementById('lessonQuestion').textContent = `Quiz: ${c.question}`;
+      document.getElementById('lessonIntro').textContent = c.intro;
+      document.getElementById('lessonDev').textContent = c.dev;
+      document.getElementById('lessonExample').textContent = c.codeSample;
+      document.getElementById('lessonConc').textContent = c.conc;
+      document.getElementById('lessonQuestion').textContent = c.question;
       document.getElementById('quizFeedback').textContent = '';
 
-      const optsDiv = document.getElementById('lessonOptions');
-      optsDiv.innerHTML = c.options.map((opt, idx) => `
+      document.getElementById('lessonOptions').innerHTML = c.options.map((opt, idx) => `
         <button class="quiz-option" onclick="checkQuiz(${idx}, ${c.answer})">${opt}</button>
       `).join('');
 
@@ -1340,16 +1327,15 @@
       }
     }
 
-    // Registration Logic (Strict One-Time Email Check)
-    function getRegisteredStudents() {
+    function getStudents() {
       try {
         return JSON.parse(localStorage.getItem('aa_academy_students') || '[]');
-      } catch (e) {
+      } catch {
         return [];
       }
     }
 
-    function saveRegisteredStudents(list) {
+    function saveStudents(list) {
       localStorage.setItem('aa_academy_students', JSON.stringify(list));
     }
 
@@ -1370,24 +1356,16 @@
       errBox.style.display = 'none';
       okBox.style.display = 'none';
 
-      const students = getRegisteredStudents();
-      const exists = students.some(s => s.email === email);
-
-      if (exists) {
+      const students = getStudents();
+      if (students.some(s => s.email === email)) {
         errBox.textContent = i18n[currentLang].errDuplicate;
         errBox.style.display = 'block';
         return;
       }
 
       const studentId = 'AA-FREE-' + Math.floor(1000 + Math.random() * 9000);
-      students.push({
-        id: studentId,
-        name,
-        email,
-        track,
-        date: new Date().toISOString().split('T')[0]
-      });
-      saveRegisteredStudents(students);
+      students.push({ id: studentId, name, email, track, date: new Date().toISOString().split('T')[0] });
+      saveStudents(students);
       localStorage.setItem('aa_current_student_id', studentId);
 
       document.getElementById('headerStudentId').textContent = studentId;
@@ -1397,15 +1375,13 @@
       document.getElementById('regEmail').value = '';
     }
 
-    // Admin Management
     function openAdminModal() {
       document.getElementById('adminPinError').style.display = 'none';
       document.getElementById('adminModal').classList.add('open');
     }
 
     function unlockAdmin() {
-      const pin = document.getElementById('adminPinInput').value.trim();
-      if (pin === '2026') {
+      if (document.getElementById('adminPinInput').value.trim() === '2026') {
         document.getElementById('adminLoginBox').style.display = 'none';
         document.getElementById('adminDashboard').style.display = 'block';
         renderAdminTable();
@@ -1415,11 +1391,11 @@
     }
 
     function renderAdminTable() {
-      const students = getRegisteredStudents();
+      const students = getStudents();
       document.getElementById('totalStudentsCount').textContent = students.length;
       const tbody = document.getElementById('studentsTableBody');
-      if (students.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#9ca3af;">Weli arday ma is-diiwaangelin.</td></tr>';
+      if (!students.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#9ca3af;">No students registered yet.</td></tr>';
         return;
       }
       tbody.innerHTML = students.map((s, idx) => `
@@ -1433,21 +1409,20 @@
       `).join('');
     }
 
-    function deleteStudent(index) {
-      const students = getRegisteredStudents();
-      students.splice(index, 1);
-      saveRegisteredStudents(students);
+    function deleteStudent(idx) {
+      const students = getStudents();
+      students.splice(idx, 1);
+      saveStudents(students);
       renderAdminTable();
     }
 
     function exportStudentsCSV() {
-      const students = getRegisteredStudents();
+      const students = getStudents();
       const rows = [['Student ID', 'Name', 'Email', 'Track', 'Date'], ...students.map(s => [s.id, s.name, s.email, s.track, s.date])];
-      const csv = rows.map(r => r.join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv' });
+      const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'ali_academy_students.csv';
+      a.download = 'ali_abdoulwahab_academy_students.csv';
       a.click();
     }
 
@@ -1463,12 +1438,15 @@
       document.getElementById('btnAdminLabel').textContent = t.adminBtn;
       document.getElementById('heroSubtitle').innerHTML = t.heroSub;
       document.getElementById('btnHeroRegister').textContent = t.heroReg;
-      document.getElementById('btnHeroLab').textContent = t.heroLab;
+      document.getElementById('btnHeroVisuals').textContent = t.heroVisuals;
       document.getElementById('btnHeroBrowse').textContent = t.heroBrowse;
+      document.getElementById('statCourses').textContent = t.statCourses;
+      document.getElementById('statFormat').textContent = t.statFormat;
+      document.getElementById('statLabs').textContent = t.statLabs;
       document.getElementById('founderRole').textContent = t.role;
       document.getElementById('founderQuote').textContent = t.quote;
-      document.getElementById('labHeading').textContent = t.labHead;
-      document.getElementById('labSub').textContent = t.labSub;
+      document.getElementById('visualHeading').textContent = t.visHead;
+      document.getElementById('visualSub').textContent = t.visSub;
       document.getElementById('catalogHeading').textContent = t.catHead;
       document.getElementById('catalogSub').textContent = t.catSub;
       document.getElementById('catAll').textContent = t.catAll;
@@ -1480,14 +1458,13 @@
       document.getElementById('lblEmail').textContent = t.lblEmail;
       document.getElementById('lblTrack').textContent = t.lblTrack;
       document.getElementById('btnSubmitReg').textContent = t.btnSubmit;
-      document.getElementById('lblStepStart').textContent = t.stepStart;
-      document.getElementById('lblStepExample').textContent = t.stepExample;
-      document.getElementById('lblStepEnd').textContent = t.stepEnd;
+      document.getElementById('lblIntro').textContent = t.lblIntro;
+      document.getElementById('lblDev').textContent = t.lblDev;
+      document.getElementById('lblConc').textContent = t.lblConc;
+      document.getElementById('lblQuiz').textContent = t.lblQuiz;
       renderCourses();
     }
 
-    // Init
-    initLockedFounderPhoto();
     const savedId = localStorage.getItem('aa_current_student_id');
     if (savedId) document.getElementById('headerStudentId').textContent = savedId;
     renderCourses();
