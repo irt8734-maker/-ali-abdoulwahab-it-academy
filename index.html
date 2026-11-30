@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ALI ABDOULWAHAB IT Academy — 500 Free IT & Coding Courses</title>
-  <meta name="description" content="ALI ABDOULWAHAB IT Academy: 500 koorso oo bilaash ah (HTML, CSS, JS, Python, Networking, Cybersecurity) oo ku baxaya Soomaali, English, iyo Français." />
+  <meta name="description" content="ALI ABDOULWAHAB IT Academy: 500 koorso oo bilaash ah (HTML, CSS, JS, Python, Networking, Cybersecurity, Maintenance Informatique & Server Installation)." />
   <style>
     :root {
       --bg-dark: #030508;
@@ -205,7 +205,7 @@
       margin-bottom: 28px;
     }
 
-    /* Locked Founder Card */
+    /* Founder Card with One-Time Permanent Photo Lock */
     .founder-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -222,9 +222,9 @@
     }
 
     .avatar-box {
-      width: 74px;
-      height: 74px;
-      border-radius: 16px;
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
       background: linear-gradient(135deg, #065f46, #0284c7);
       border: 2px solid var(--accent-green);
       display: flex;
@@ -236,17 +236,26 @@
       color: #fff;
       position: relative;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
     }
 
     .free-tag {
       position: absolute;
-      bottom: -8px;
+      bottom: 4px;
       background: var(--accent-green);
       color: #030508;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      z-index: 2;
     }
 
     .role-tag {
@@ -270,6 +279,17 @@
       font-size: 0.85rem;
       color: var(--accent-cyan);
       font-weight: 600;
+    }
+
+    /* One-time photo setup box (disappears permanently once locked) */
+    .one-time-photo-box {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      color: var(--accent-amber);
     }
 
     .founder-quote {
@@ -310,6 +330,85 @@
     .terminal-body {
       padding: 14px;
       color: #e2e8f0;
+    }
+
+    /* Visual Lab Examples Gallery (Maintenance, Server, Switch & Router) */
+    .lab-section {
+      max-width: 1240px;
+      margin: 20px auto 48px;
+      padding: 0 5%;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .lab-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+
+    .lab-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-3px);
+    }
+
+    .lab-visual {
+      height: 170px;
+      background: #050914;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .lab-visual svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .lab-body {
+      padding: 16px;
+    }
+
+    .lab-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .lab-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .lab-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .lab-cmd {
+      background: #030508;
+      border: 1px solid #1e293b;
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: var(--accent-green);
     }
 
     /* Courses Section */
@@ -648,26 +747,36 @@
         <span class="c-rose">Cybersecurity</span>
       </h1>
       <p class="hero-desc" id="heroSubtitle">
-        500 koorso oo bilaash ah (étape par étape), casharro leh <strong class="c-green">Bilow</strong>, <strong class="c-cyan">Tusaalooyin koodh ah</strong>, iyo <strong class="c-amber">Dhammaad + Mini-Quiz</strong> oo ku baxaya Soomaali, English, iyo Français.
+        500 koorso oo bilaash ah, sawirro tusaale ah (<strong class="c-cyan">Maintenance Informatique</strong>, <strong class="c-green">Installation Server</strong>, <strong class="c-purple">Switch &amp; Router Configuration</strong>), iyo casharro leh <strong class="c-amber">Bilow, Tusaale &amp; Dhammaad</strong>.
       </p>
       <div class="hero-buttons">
         <button class="btn-primary" onclick="openRegModal()" id="btnHeroRegister">Diiwaangelin Bilaash ah</button>
+        <button class="btn-secondary" onclick="document.getElementById('labGallery').scrollIntoView({behavior:'smooth'})" id="btnHeroLab">Sawirrada Lab-ka IT</button>
         <button class="btn-secondary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})" id="btnHeroBrowse">Fur 500-ka Koorso</button>
       </div>
     </div>
 
-    <!-- Locked Founder Card (No public image upload) -->
+    <!-- Founder Card with One-Time Permanent Profile Photo Lock -->
     <div class="founder-card">
       <div class="founder-header">
-        <div class="avatar-box">
-          AA
-          <span class="free-tag">FREE</span>
+        <div class="avatar-box" id="avatarContainer">
+          <img id="founderPhotoImg" alt="ALI ABDOULWAHAB" />
+          <span id="avatarInitials">AA</span>
+          <span class="free-tag">LOCKED</span>
         </div>
         <div>
           <span class="role-tag" id="founderRole">Aasaasaha &amp; Maamulaha Akadeemiyada</span>
           <div class="founder-name">ALI ABDOULWAHAB</div>
-          <div class="founder-skills">HTML/CSS • JS • Python • Networking • Security</div>
+          <div class="founder-skills">Maintenance • Server • Switch/Router • Coding</div>
         </div>
+      </div>
+
+      <!-- One-Time Photo Lock Box (Visible ONLY until used once) -->
+      <div class="one-time-photo-box" id="oneTimePhotoBox">
+        <div style="font-weight:800;margin-bottom:4px;">🔒 Xulashada Sawirkaaga (Hal Mar Keliya):</div>
+        <div style="margin-bottom:8px;color:#cbd5e1;">Dooro sawirkaaga rasmiga ah; marka aad hal mar xirto, mar dambe lama beddeli karo.</div>
+        <input type="file" id="oneTimeFileInput" accept="image/*" style="font-size:0.78rem;color:#fff;margin-bottom:8px;" />
+        <button type="button" class="btn-primary" style="padding:5px 12px;font-size:0.8rem;" onclick="lockFounderPhotoForever()">Xaqiiji oo Xidh Sawirka (Joogto)</button>
       </div>
 
       <div class="founder-quote" id="founderQuote">
@@ -677,15 +786,133 @@
       <div class="terminal">
         <div class="terminal-bar">
           <div class="dots"><i></i><i></i><i></i></div>
-          <span style="color:#94a3b8;font-size:0.75rem;">academy_500_structured.sh</span>
-          <span style="color:var(--accent-green);font-size:0.75rem;">ACTIVE</span>
+          <span style="color:#94a3b8;font-size:0.75rem;">it_infrastructure_lab.sh</span>
+          <span style="color:var(--accent-green);font-size:0.75rem;">ONLINE</span>
         </div>
         <div class="terminal-body">
-          <div class="c-green">$ ali-academy --courses=500 --structure=bilow-example-dhamaad</div>
-          <div style="margin-top:6px;"><span class="c-cyan">[001-125]</span> Web Dev: HTML5, CSS3, JavaScript</div>
-          <div><span class="c-green">[126-250]</span> Programming: Python, Algorithms, APIs</div>
-          <div><span class="c-purple">[251-375]</span> Networking: OSI/TCP-IP, Subnetting, Routing</div>
-          <div><span class="c-rose">[376-500]</span> Cybersecurity: Linux, Firewalls, Pentesting</div>
+          <div class="c-green">$ ali-academy --modules=maintenance,server,cisco-config</div>
+          <div style="margin-top:6px;"><span class="c-cyan">[LAB-01]</span> Maintenance Informatique &amp; Hardware</div>
+          <div><span class="c-green">[LAB-02]</span> Installation Server (Windows / Linux)</div>
+          <div><span class="c-purple">[LAB-03]</span> Switch &amp; Router Configuration (VLAN/OSPF)</div>
+          <div><span class="c-rose">[LAB-04]</span> Network Security &amp; Firewall Hardening</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Examples Section: Maintenance, Server, Switch & Router Configurations -->
+  <section class="lab-section" id="labGallery">
+    <div class="section-top">
+      <div>
+        <h2 style="font-size:1.55rem;font-weight:900;">
+          <span class="c-green" id="labHeading">Sawirrada Tusaalaha &amp; Qalabka IT-ga</span>
+          <span class="c-cyan" style="font-size:0.95rem;">(Maintenance • Server • Switch &amp; Router)</span>
+        </h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;" id="labSub">Naqshado iyo tusaalooyin muuqaal ah oo ku saabsan dayactirka kombiyuutarrada, rakibidda server-ka, iyo habaynta network-ga.</p>
+      </div>
+    </div>
+
+    <div class="lab-grid">
+      <!-- Card 1: Maintenance Informatique -->
+      <div class="lab-card">
+        <div class="lab-visual">
+          <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="18" width="130" height="114" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+            <rect x="34" y="30" width="46" height="40" rx="4" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+            <text x="57" y="54" fill="#10b981" font-size="11" font-family="monospace" text-anchor="middle">CPU</text>
+            <rect x="92" y="30" width="12" height="55" rx="2" fill="#fbbf24"/>
+            <rect x="112" y="30" width="12" height="55" rx="2" fill="#fbbf24"/>
+            <text x="108" y="98" fill="#fbbf24" font-size="9" font-family="monospace" text-anchor="middle">RAM</text>
+            <rect x="34" y="84" width="46" height="34" rx="4" fill="#1e293b" stroke="#a78bfa"/>
+            <text x="57" y="104" fill="#a78bfa" font-size="9" font-family="monospace" text-anchor="middle">BIOS/SSD</text>
+            <line x1="150" y1="75" x2="185" y2="75" stroke="#10b981" stroke-width="2" stroke-dasharray="4"/>
+            <rect x="185" y="30" width="115" height="90" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+            <text x="242" y="55" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">DIAGNOSTIC OK</text>
+            <text x="242" y="75" fill="#10b981" font-size="9" font-family="monospace" text-anchor="middle">Temp: 38°C | RAM: OK</text>
+            <text x="242" y="93" fill="#38bdf8" font-size="9" font-family="monospace" text-anchor="middle">Thermal Paste: NEW</text>
+          </svg>
+        </div>
+        <div class="lab-body">
+          <span class="lab-badge cat-web">Maintenance Informatique</span>
+          <div class="lab-title">Dayactirka Hardware &amp; Software</div>
+          <div class="lab-desc">Hubinta Motherboard-ka, CPU, RAM, beddelidda thermal paste-ka, iyo baaritaanka caafimaadka SSD/HDD.</div>
+          <div class="lab-cmd">chkdsk /f /r &amp;&amp; sfc /scannow</div>
+        </div>
+      </div>
+
+      <!-- Card 2: Installation Server -->
+      <div class="lab-card">
+        <div class="lab-visual">
+          <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="85" y="12" width="150" height="126" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+            <rect x="98" y="24" width="124" height="26" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+            <circle cx="110" cy="37" r="4" fill="#10b981"/>
+            <circle cx="122" cy="37" r="4" fill="#10b981"/>
+            <text x="172" y="40" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">SERVER-01 (RAID)</text>
+            <rect x="98" y="58" width="124" height="26" rx="4" fill="#1e293b" stroke="#a78bfa"/>
+            <circle cx="110" cy="71" r="4" fill="#10b981"/>
+            <circle cx="122" cy="71" r="4" fill="#fbbf24"/>
+            <text x="172" y="74" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">AD / DNS / DHCP</text>
+            <rect x="98" y="92" width="124" height="26" rx="4" fill="#1e293b" stroke="#fb7185"/>
+            <circle cx="110" cy="105" r="4" fill="#10b981"/>
+            <text x="172" y="108" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">LINUX UBUNTU SRV</text>
+          </svg>
+        </div>
+        <div class="lab-body">
+          <span class="lab-badge cat-py">Installation Server</span>
+          <div class="lab-title">Rakibidda Rack Server &amp; RAID</div>
+          <div class="lab-desc">Diyaarinta Server Rack, habaynta RAID 1/5, iyo rakibidda Windows Server ama Ubuntu Server.</div>
+          <div class="lab-cmd">sudo systemctl status sshd apache2</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Switch Configuration -->
+      <div class="lab-card">
+        <div class="lab-visual">
+          <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="30" y="20" width="260" height="44" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+            <text x="160" y="37" fill="#a78bfa" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">CISCO L2/L3 SWITCH (24 PORTS)</text>
+            <rect x="45" y="45" width="14" height="10" fill="#10b981"/>
+            <rect x="65" y="45" width="14" height="10" fill="#10b981"/>
+            <rect x="85" y="45" width="14" height="10" fill="#38bdf8"/>
+            <rect x="105" y="45" width="14" height="10" fill="#38bdf8"/>
+            <rect x="235" y="45" width="16" height="10" fill="#fbbf24"/>
+            <rect x="257" y="45" width="16" height="10" fill="#fbbf24"/>
+            <line x1="72" y1="64" x2="72" y2="95" stroke="#10b981" stroke-width="2"/>
+            <line x1="245" y1="64" x2="245" y2="95" stroke="#fbbf24" stroke-width="2"/>
+            <rect x="25" y="95" width="105" height="36" rx="6" fill="#1e293b" stroke="#10b981"/>
+            <text x="77" y="117" fill="#10b981" font-size="9" font-family="monospace" text-anchor="middle">VLAN 10: IT-LAB</text>
+            <rect x="190" y="95" width="105" height="36" rx="6" fill="#1e293b" stroke="#fbbf24"/>
+            <text x="242" y="117" fill="#fbbf24" font-size="9" font-family="monospace" text-anchor="middle">TRUNK 802.1Q</text>
+          </svg>
+        </div>
+        <div class="lab-body">
+          <span class="lab-badge cat-net">Switch Configuration</span>
+          <div class="lab-title">Habaynta Switch, VLANs &amp; Trunking</div>
+          <div class="lab-desc">Qaybinta VLAN 10/20, xiridda port-yada (Port Security), iyo isku xirka 802.1Q Trunk.</div>
+          <div class="lab-cmd">switchport mode trunk &amp;&amp; vlan 10</div>
+        </div>
+      </div>
+
+      <!-- Card 4: Router & Different Configurations -->
+      <div class="lab-card">
+        <div class="lab-visual">
+          <svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="160" cy="48" r="28" fill="#0f172a" stroke="#fb7185" stroke-width="2.5"/>
+            <text x="160" y="52" fill="#fff" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">ROUTER</text>
+            <line x1="132" y1="48" x2="65" y2="105" stroke="#38bdf8" stroke-width="2"/>
+            <line x1="188" y1="48" x2="255" y2="105" stroke="#10b981" stroke-width="2"/>
+            <rect x="20" y="105" width="110" height="32" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="75" y="124" fill="#38bdf8" font-size="8.5" font-family="monospace" text-anchor="middle">LAN: 192.168.1.0/24</text>
+            <rect x="190" y="105" width="110" height="32" rx="6" fill="#1e293b" stroke="#10b981"/>
+            <text x="245" y="124" fill="#10b981" font-size="8.5" font-family="monospace" text-anchor="middle">WAN: NAT + OSPF</text>
+          </svg>
+        </div>
+        <div class="lab-body">
+          <span class="lab-badge cat-sec">Router &amp; Routing Config</span>
+          <div class="lab-title">Router, NAT, DHCP &amp; Static/OSPF</div>
+          <div class="lab-desc">Habaynta IP-yada LAN/WAN, isku xirka shabakadaha kala duwan (Inter-VLAN Routing), iyo NAT.</div>
+          <div class="lab-cmd">ip route 0.0.0.0 0.0.0.0 10.0.0.1</div>
         </div>
       </div>
     </div>
@@ -701,15 +928,15 @@
         </h2>
         <p style="color:var(--text-muted);font-size:0.9rem;" id="catalogSub">Dooro qayb ama raadi koorso si aad u aragto casharka oo dhammaystiran.</p>
       </div>
-      <input type="text" class="search-box" id="searchInput" placeholder="Raadi koorso (tusaale: Python, IP, HTML, Firewall)..." oninput="resetAndRender()" />
+      <input type="text" class="search-box" id="searchInput" placeholder="Raadi koorso (tusaale: Python, Router, VLAN, Server, HTML)..." oninput="resetAndRender()" />
     </div>
 
     <div class="filter-bar">
       <button class="filter-btn active" onclick="setCategory('ALL', this)" id="catAll">Dhammaan (500)</button>
       <button class="filter-btn" onclick="setCategory('WEB', this)">HTML / CSS / JS (125)</button>
       <button class="filter-btn" onclick="setCategory('PY', this)">Python (125)</button>
-      <button class="filter-btn" onclick="setCategory('NET', this)">Networking (125)</button>
-      <button class="filter-btn" onclick="setCategory('SEC', this)">Cybersecurity (125)</button>
+      <button class="filter-btn" onclick="setCategory('NET', this)">Networking &amp; Router/Switch (125)</button>
+      <button class="filter-btn" onclick="setCategory('SEC', this)">Cybersecurity &amp; Server (125)</button>
     </div>
 
     <div class="course-grid" id="courseGrid"></div>
@@ -743,7 +970,8 @@
           <select id="regTrack">
             <option value="HTML/CSS & JavaScript">HTML/CSS & JavaScript</option>
             <option value="Python Programming">Python Programming</option>
-            <option value="Computer Networking">Computer Networking</option>
+            <option value="Computer Networking & Cisco">Computer Networking & Cisco</option>
+            <option value="Maintenance & Server Admin">Maintenance & Server Admin</option>
             <option value="Cybersecurity">Cybersecurity</option>
           </select>
         </div>
@@ -827,16 +1055,52 @@
   </footer>
 
   <script>
+    // One-Time Permanent Profile Photo Lock
+    function initLockedFounderPhoto() {
+      const savedPhoto = localStorage.getItem('aa_founder_locked_photo');
+      if (savedPhoto) {
+        const img = document.getElementById('founderPhotoImg');
+        img.src = savedPhoto;
+        img.style.display = 'block';
+        document.getElementById('avatarInitials').style.display = 'none';
+        const setupBox = document.getElementById('oneTimePhotoBox');
+        if (setupBox) setupBox.remove();
+      }
+    }
+
+    function lockFounderPhotoForever() {
+      if (localStorage.getItem('aa_founder_locked_photo')) return;
+      const input = document.getElementById('oneTimeFileInput');
+      if (!input || !input.files || !input.files[0]) {
+        alert('Fadlan marka hore dooro sawirkaaga!');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          localStorage.setItem('aa_founder_locked_photo', e.target.result);
+          initLockedFounderPhoto();
+          alert('Sawirkaaga si joogto ah ayaa loo xidhay! Mar dambe lama beddeli karo.');
+        } catch (err) {
+          alert('Sawirku aad buu u weyn yahay; fadlan dooro sawir ka yar 1MB.');
+        }
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+
     // Language Translations
     const i18n = {
       SO: {
         navReg: "Is-Diiwaangeli (Bilaash)",
         adminBtn: "Maamulka (Admin)",
-        heroSub: '500 koorso oo bilaash ah (étape par étape), casharro leh <strong class="c-green">Bilow</strong>, <strong class="c-cyan">Tusaalooyin koodh ah</strong>, iyo <strong class="c-amber">Dhammaad + Mini-Quiz</strong> oo ku baxaya Soomaali, English, iyo Français.',
+        heroSub: '500 koorso oo bilaash ah, sawirro tusaale ah (<strong class="c-cyan">Maintenance Informatique</strong>, <strong class="c-green">Installation Server</strong>, <strong class="c-purple">Switch &amp; Router Configuration</strong>), iyo casharro leh <strong class="c-amber">Bilow, Tusaale &amp; Dhammaad</strong>.',
         heroReg: "Diiwaangelin Bilaash ah",
+        heroLab: "Sawirrada Lab-ka IT",
         heroBrowse: "Fur 500-ka Koorso",
         role: "Aasaasaha & Maamulaha Akadeemiyada",
         quote: '"Koorso kasta waxay leedahay Bilow cad, Tusaale dhab ah (Example), iyo Dhammaad lagu hubinayo fahamkaaga. Hal email hal mar oo keliya ayaa lagu diiwaangelin karaa."',
+        labHead: "Sawirrada Tusaalaha & Qalabka IT-ga",
+        labSub: "Naqshado iyo tusaalooyin muuqaal ah oo ku saabsan dayactirka kombiyuutarrada, rakibidda server-ka, iyo habaynta network-ga.",
         catHead: "500-ka Koorso ee Nidaamsan",
         catSub: "Dooro qayb ama raadi koorso si aad u aragto casharka oo dhammaystiran.",
         catAll: "Dhammaan (500)",
@@ -860,11 +1124,14 @@
       EN: {
         navReg: "Register (Free)",
         adminBtn: "Admin Panel",
-        heroSub: '500 free structured courses with clear <strong class="c-green">Start</strong>, <strong class="c-cyan">Real Code Examples</strong>, and <strong class="c-amber">Conclusion + Mini-Quiz</strong> in Somali, English, and French.',
+        heroSub: '500 free structured courses, visual IT diagrams (<strong class="c-cyan">IT Maintenance</strong>, <strong class="c-green">Server Installation</strong>, <strong class="c-purple">Switch &amp; Router Config</strong>), with <strong class="c-amber">Start, Example &amp; End</strong>.',
         heroReg: "Free Registration",
+        heroLab: "IT Lab Visuals",
         heroBrowse: "Browse 500 Courses",
         role: "Founder & Academy Administrator",
         quote: '"Every course includes a clear Start, a practical Example, and a Conclusion with a quiz. Each email address can only register once."',
+        labHead: "Visual IT Infrastructure & Lab Examples",
+        labSub: "Visual diagrams and CLI examples for hardware maintenance, server installation, and switch/router configuration.",
         catHead: "500 Structured Courses",
         catSub: "Filter by track or search any topic to open the complete lesson.",
         catAll: "All Courses (500)",
@@ -888,11 +1155,14 @@
       FR: {
         navReg: "S'inscrire (Gratuit)",
         adminBtn: "Administration",
-        heroSub: '500 cours gratuits structurés avec <strong class="c-green">Début</strong>, <strong class="c-cyan">Exemples de code</strong>, et <strong class="c-amber">Fin + Mini-Quiz</strong> en Somali, Anglais et Français.',
+        heroSub: '500 cours gratuits structurés, schémas visuels (<strong class="c-cyan">Maintenance Informatique</strong>, <strong class="c-green">Installation Serveur</strong>, <strong class="c-purple">Configuration Switch &amp; Routeur</strong>), avec <strong class="c-amber">Début, Exemple &amp; Fin</strong>.',
         heroReg: "Inscription Gratuite",
+        heroLab: "Schémas Lab IT",
         heroBrowse: "Voir les 500 Cours",
         role: "Fondateur & Administrateur de l'Académie",
         quote: '"Chaque cours comprend un Début clair, un Exemple concret et une Fin avec quiz. Chaque adresse e-mail ne peut être inscrite qu\'une seule fois."',
+        labHead: "Exemples Visuels : Maintenance, Serveur, Switch & Routeur",
+        labSub: "Schémas pratiques et commandes CLI pour la maintenance informatique, l'installation de serveurs et la configuration réseau.",
         catHead: "500 Cours Structurés",
         catSub: "Filtrez par domaine ou recherchez un sujet pour ouvrir la leçon complète.",
         catAll: "Tous les cours (500)",
@@ -920,7 +1190,7 @@
     let currentPage = 1;
     const perPage = 20;
 
-    // Structured 500 Courses Generator (Start, Example, End + Quiz)
+    // Structured 500 Courses Generator
     const webTopics = [
       ["HTML5 Document Structure & Semantic Tags", "<!DOCTYPE html>\n<html>\n  <head><title>Ali Academy</title></head>\n  <body><h1>Kusoo dhawaaw</h1></body>\n</html>", "Which tag wraps the visible content of a webpage?", ["<body>", "<meta>", "<link>"], 0],
       ["CSS Flexbox & Grid Responsive Layouts", ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}", "Which CSS property activates a grid layout?", ["display: grid;", "float: left;", "position: fixed;"], 0],
@@ -938,19 +1208,19 @@
     ];
 
     const netTopics = [
-      ["OSI Model 7 Layers & TCP/IP Suite", "# Layer 3: Network (IP, ICMP, Routers)\n# Layer 4: Transport (TCP, UDP)\nping -c 4 8.8.8.8", "Which OSI layer is responsible for IP routing?", ["Layer 3 (Network)", "Layer 1 (Physical)", "Layer 7 (Application)"], 0],
-      ["IPv4 Addressing & Subnetting (/24, /26)", "IP Address: 192.168.10.1\nSubnet Mask: 255.255.255.0 (/24)\nUsable Hosts: 254", "How many usable host IPs exist in a /24 subnet?", ["254", "256", "128"], 0],
-      ["Cisco Switch VLANs & Trunking Configuration", "Switch(config)# vlan 10\nSwitch(config-vlan)# name STUDENTS\nSwitch(config-if)# switchport mode access", "Which command creates VLAN 10 on a Cisco switch?", ["vlan 10", "ip route 10", "interface vlan 0"], 0],
-      ["DHCP, DNS & NAT Network Services", "ip dhcp pool LAN_POOL\n network 192.168.1.0 255.255.255.0\n default-router 192.168.1.1", "Which protocol automatically assigns IP addresses to devices?", ["DHCP", "ARP", "SMTP"], 0],
-      ["Network Diagnostics: traceroute, netstat & arp", "tracert irt8734-maker.github.io\nnetstat -an | grep ESTABLISHED", "Which command traces each router hop to a destination?", ["tracert / traceroute", "chmod", "mkdir"], 0]
+      ["Switch Configuration: VLANs, Access & Trunk Ports", "Switch(config)# vlan 10\nSwitch(config-vlan)# name IT_ACADEMY\nSwitch(config)# interface range fa0/1 - 12\nSwitch(config-if-range)# switchport mode access\nSwitch(config-if-range)# switchport access vlan 10", "Which command assigns an interface to VLAN 10 on a Cisco switch?", ["switchport access vlan 10", "ip route 10", "vlan trunk 10"], 0],
+      ["Router Configuration: Interfaces, Static Routing & OSPF", "Router(config)# interface gig0/0\nRouter(config-if)# ip address 192.168.10.1 255.255.255.0\nRouter(config-if)# no shutdown\nRouter(config)# ip route 0.0.0.0 0.0.0.0 10.0.0.1", "Which command enables a disabled router interface?", ["no shutdown", "enable port", "ip active"], 0],
+      ["Inter-VLAN Routing (Router-on-a-Stick) & DHCP", "Router(config)# interface gig0/0.10\nRouter(config-subif)# encapsulation dot1Q 10\nRouter(config-subif)# ip address 192.168.10.1 255.255.255.0", "Which encapsulation standard tags VLAN traffic on a router subinterface?", ["dot1Q (802.1Q)", "PPP", "ARP"], 0],
+      ["IPv4 Addressing & Subnetting (/24, /26, /30)", "Network: 192.168.10.0/24\nMask: 255.255.255.0\nFirst Host: 192.168.10.1 | Broadcast: 192.168.10.255", "How many usable host IPs exist in a /24 subnet?", ["254", "256", "128"], 0],
+      ["Network Diagnostics: ping, tracert, show ip route", "Router# show ip interface brief\nRouter# show running-config\nC:\> tracert 8.8.8.8", "Which Cisco command displays a quick summary of all interface IPs and statuses?", ["show ip interface brief", "show version", "ping all"], 0]
     ];
 
     const secTopics = [
-      ["CIA Triad: Confidentiality, Integrity, Availability", "# Encryption protects Confidentiality\n# SHA-256 hashes verify Integrity\nsha256sum index.html", "Which security principle ensures data is not altered?", ["Integrity", "Latency", "Bandwidth"], 0],
-      ["Linux Permissions & Secure SSH Hardening", "chmod 600 ~/.ssh/authorized_keys\nsudo ufw allow 22/tcp && sudo ufw enable", "Which command restricts file access to owner read/write only?", ["chmod 600", "chmod 777", "rm -rf"], 0],
-      ["Firewalls, IDS/IPS & Packet Filtering", "sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT\nsudo iptables -A INPUT -p tcp --dport 23 -j DROP", "Which port is standard for secure HTTPS traffic?", ["443", "21", "23"], 0],
-      ["Web Security: Preventing XSS & SQL Injection", "// Always sanitize user input & use parameterized queries\nconst safeText = input.replace(/[<>]/g, '');", "Which attack injects malicious scripts into web pages?", ["XSS (Cross-Site Scripting)", "DDoS", "ARP Spoofing"], 0],
-      ["Cryptography: Hashing, TLS & Password Security", "openssl rand -base64 32\n# Always store salted password hashes (bcrypt/Argon2)", "Why should passwords be hashed instead of stored in plain text?", ["To protect credentials if database leaks", "To compress files", "To speed up DNS"], 0]
+      ["Maintenance Informatique: Hardware & OS Diagnostics", "# Windows System File & Disk Repair\nsfc /scannow\nchkdsk C: /f /r\n# Check RAM & CPU temperatures in BIOS/UEFI", "Which Windows command scans and repairs corrupted system files?", ["sfc /scannow", "ipconfig /all", "format C:"], 0],
+      ["Installation Server: Ubuntu & Windows Server Setup", "# Linux Server Static IP & SSH Hardening\nsudo apt update && sudo apt install openssh-server ufw -y\nsudo ufw allow 22/tcp && sudo ufw enable", "Which command enables the UFW firewall on Ubuntu Server?", ["sudo ufw enable", "sudo firewall start", "chmod 777"], 0],
+      ["Switch Port Security & MAC Address Filtering", "Switch(config-if)# switchport port-security\nSwitch(config-if)# switchport port-security maximum 2\nSwitch(config-if)# switchport port-security violation shutdown", "Which violation mode shuts down a switch port when an unauthorized MAC connects?", ["shutdown", "protect", "ignore"], 0],
+      ["Firewalls, NAT Overload (PAT) & ACL Rules", "Router(config)# access-list 1 permit 192.168.10.0 0.0.0.255\nRouter(config)# ip nat inside source list 1 interface gig0/1 overload", "What does NAT Overload (PAT) allow internal LAN hosts to do?", ["Share one public IP to access the Internet", "Bypass firewalls", "Disable DHCP"], 0],
+      ["Cryptography: Hashing, TLS & SSH Key Authentication", "ssh-keygen -t ed25519 -C 'ali-admin'\nchmod 600 ~/.ssh/authorized_keys", "Which file permission restricts SSH authorized_keys to the owner only?", ["chmod 600", "chmod 777", "chmod 444"], 0]
     ];
 
     const allCourses = [];
@@ -961,9 +1231,9 @@
       } else if (i <= 250) {
         cat = 'PY'; badgeClass = 'cat-py'; catLabel = 'Python'; pool = pyTopics;
       } else if (i <= 375) {
-        cat = 'NET'; badgeClass = 'cat-net'; catLabel = 'Networking'; pool = netTopics;
+        cat = 'NET'; badgeClass = 'cat-net'; catLabel = 'Switch & Router'; pool = netTopics;
       } else {
-        cat = 'SEC'; badgeClass = 'cat-sec'; catLabel = 'Cybersecurity'; pool = secTopics;
+        cat = 'SEC'; badgeClass = 'cat-sec'; catLabel = 'Maintenance & Server'; pool = secTopics;
       }
       const idx = (i - 1) % pool.length;
       const levelNum = Math.floor((i - 1) / pool.length) + 1;
@@ -975,7 +1245,7 @@
         badgeClass,
         catLabel,
         title: `${item[0]} — Module ${levelNum}`,
-        start: `Bilow (Start): Casharkan #${i} wuxuu ku barayaa aasaaska iyo sida loo dhiso ${item[0]} tallaabo-tallaabo (Module ${levelNum}).`,
+        start: `Bilow (Start): Casharkan #${i} wuxuu ku barayaa aasaaska iyo sida loo hirgeliyo ${item[0]} tallaabo-tallaabo (Module ${levelNum}).`,
         example: item[1],
         end: `Dhammaad (End): Waad dhammaysay tusaalaha casharka #${i}. Hadda ka jawaab su'aasha hoose si aad u xaqiijiso fahamkaaga.`,
         question: item[2],
@@ -1193,9 +1463,12 @@
       document.getElementById('btnAdminLabel').textContent = t.adminBtn;
       document.getElementById('heroSubtitle').innerHTML = t.heroSub;
       document.getElementById('btnHeroRegister').textContent = t.heroReg;
+      document.getElementById('btnHeroLab').textContent = t.heroLab;
       document.getElementById('btnHeroBrowse').textContent = t.heroBrowse;
       document.getElementById('founderRole').textContent = t.role;
       document.getElementById('founderQuote').textContent = t.quote;
+      document.getElementById('labHeading').textContent = t.labHead;
+      document.getElementById('labSub').textContent = t.labSub;
       document.getElementById('catalogHeading').textContent = t.catHead;
       document.getElementById('catalogSub').textContent = t.catSub;
       document.getElementById('catAll').textContent = t.catAll;
@@ -1214,6 +1487,7 @@
     }
 
     // Init
+    initLockedFounderPhoto();
     const savedId = localStorage.getItem('aa_current_student_id');
     if (savedId) document.getElementById('headerStudentId').textContent = savedId;
     renderCourses();
